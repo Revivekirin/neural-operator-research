@@ -1,0 +1,195 @@
+launcher,line,command_template
+run,14,"export PYTHONPATH=""$PWD:$LIBERO_CONFIG_PATH:$r/$BENCH:$r/overlay:$t/transformers/src:$t/venv/lib/python3.11/site-packages:$r/deps:$t/oft"""
+run,17,"exec ../../../RLinf/.venv/bin/python -Bu ""$AO_ROOT/scripts/$script"" ""$@"""
+scripts/b_launch,8,"  GPU=$g ./run b_dense.py --rotate ""$((24*g))"" >>experiments/s1b_v1/gpu""$g"".log 2>&1 &"
+scripts/b_backup.sh,10,"python - ""$dest"" ""$idx"" <<""PY"""
+scripts/b_resume.sh,11,"GPU=$1 ./run b_base.py pilot >>""$logs/pilot.log"" 2>&1"
+scripts/b_resume.sh,12,"GPU=$1 ./run b_base.py all >>""$logs/base.log"" 2>&1"
+scripts/b_resume.sh,13,./run b_release.py --base
+scripts/b_resume.sh,14,./run b_plan.py
+scripts/b_resume.sh,15,"GPU=$1 ./run b_dense.py --pilot >>""$logs/probe.log"" 2>&1"
+scripts/b_resume.sh,16,"bash scripts/b_launch ""$@"""
+scripts/b_resume.sh,17,python scripts/b_progress.py
+scripts/b_resume.sh,18,./run ../tests/b_storage.py
+scripts/b_resume.sh,19,./run b_release.py
+scripts/b_resume.sh,20,./run ../tests/b_loader.py
+scripts/b_finish.sh,8,python scripts/b_progress.py
+scripts/b_finish.sh,9,./run b_release.py
+scripts/b_finish.sh,10,./run ../tests/b_loader.py
+scripts/b_finish.sh,11,./run ../tests/cache.py
+scripts/b_finish.sh,12,python scripts/b_summary.py
+scripts/s2_smoke.sh,9,"      GPU=$i BENCH=base ./run s2_live.py ""$k"" >""experiments/s2/$k.log"" 2>&1"
+scripts/s2_run.sh,7,"  GPU=$i ./run s2_train.py ""$i"" >""experiments/s2/$i.log"" 2>&1 &"
+scripts/s2_run.sh,10,bash scripts/s2_smoke.sh &
+scripts/s2_run.sh,12,GPU=0 ./run s2_reference.py
+scripts/s2_run.sh,14,GPU=0 ./run s2_tests.py
+scripts/s2_run.sh,15,GPU=0 ./run s2_check.py offline
+scripts/s2_run.sh,17,GPU=0 ./run s2_check.py live
+scripts/s2_run.sh,18,python scripts/s2_report.py
+scripts/s3_launch.sh,8,"  GPU=$((i%4)) BENCH=base ./run s3_eval.py >""experiments/${S3_RUN:-s3}/${TAG:-main}$i.log"" 2>&1 &"
+scripts/s3_run.sh,5,LIMIT=13 TAG=main bash scripts/s3_launch.sh
+scripts/s3_run.sh,6,GPU=0 ./run s3_compression.py
+scripts/s3_run.sh,7,python scripts/s3_summary.py
+scripts/s3_run.sh,9,    python scripts/s3_compare.py
+scripts/s3_run.sh,11,python scripts/s3_report.py
+scripts/s3_pack.sh,6,python - <<'CHECK'
+scripts/s4_launch.sh,8,"    GPU=$i ./run s4_train.py ""$i"" ""$@"" >""$d/train$i${1:-}.log"" 2>&1 &"
+scripts/s4_run.sh,6,"GPU=0 ./run s4_audit.py >""$d/audit.log"" 2>&1"
+scripts/s4_run.sh,7,bash scripts/s4_launch.sh
+scripts/s4_run.sh,8,GPU=0 ./run s4_verify.py
+scripts/s4_run.sh,9,python scripts/s4_plot.py
+scripts/s41_launch.sh,8," GPU=$((i%4)) ./run s41_train.py >""$d/worker${TAG:-}$i.log"" 2>&1 &"
+scripts/s41_roll.sh,4,python scripts/s41_panel.py
+scripts/s41_roll.sh,8," GPU=$((i%4)) BENCH=base ./run s41_roll.py >""experiments/s41/worker$i.log"" 2>&1 &"
+scripts/s41_finish.sh,6,"python scripts/s41_audit.py --force >""$d/audit.log"" &"
+scripts/s41_finish.sh,8,"GPU=0 ./run s41_verify.py >""$d/verify.log"" 2>&1"
+scripts/s41_finish.sh,10,python scripts/s41_summary.py
+scripts/s41_finish.sh,11,python scripts/s41_tests.py
+scripts/s41_run.sh,4,bash scripts/s41_launch.sh
+scripts/s41_run.sh,5,bash scripts/s41_roll.sh &
+scripts/s41_run.sh,7,GPU=0 ./run s41_coordinates.py >diagnostics/stage4_conditioned/coordinate.log 2>&1
+scripts/s41_run.sh,8,bash scripts/s41_finish.sh
+scripts/s41_run.sh,10,python scripts/s41_roll_summary.py
+scripts/s41_pack.sh,8,python - <<'PY'
+scripts/s42_launch.sh,8," GPU=$((i%3)) ./run s42_train.py >""$d/worker${TAG:-}$i.log"" 2>&1 &"
+scripts/s42_roll.sh,4,python scripts/s42_panel.py
+scripts/s42_roll.sh,8," GPU=$((i%3)) BENCH=base ./run s42_roll.py >""experiments/s42/worker$i.log"" 2>&1 &"
+scripts/s6_launch.sh,9," GPU=$g BENCH=plus ./run s6_eval.py >""experiments/s6/logs/${TAG:-main}$i.log"" 2>&1 &"
+scripts/s42_finish.sh,5,export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
+scripts/s42_finish.sh,6,"python scripts/s42_audit.py --force >""$d/audit.log"" 2>&1 &"
+scripts/s42_finish.sh,8,"python scripts/s42_oracle.py >""$d/oracle.log"" 2>&1 &"
+scripts/s42_finish.sh,10,"GPU=0 ./run s42_verify.py >""$d/reload.log"" 2>&1"
+scripts/s6_nominal.sh,7," GPU=$g BENCH=base ./run s6_nominal.py >""experiments/s6/logs/n${TAG:-base}$n.log"" 2>&1 &"
+scripts/s42_run.sh,5,bash scripts/s42_launch.sh
+scripts/s42_run.sh,6,bash scripts/s42_roll.sh &
+scripts/s42_run.sh,8,bash scripts/s42_finish.sh
+scripts/s42_run.sh,9,python scripts/s42_summary.py
+scripts/s42_run.sh,10,python scripts/s42_means.py
+scripts/s42_run.sh,12,python scripts/s42_roll_summary.py
+scripts/s42_pack.sh,7,python - <<'PY'
+scripts/s6_seed_nominal.sh,4,"export NOMINAL6=$(python -c 'import json; print("","".join(json.load(open(""manifests/stage6_evaluation.json""))[""additional""]))')"
+scripts/s6_seed_nominal.sh,5,TAG=seeds bash scripts/s6_nominal.sh
+scripts/s6_probe.sh,5,TAG=probe bash scripts/s6_launch.sh
+scripts/s6_resume.sh,12,python scripts/s6_recover.py
+scripts/s6_resume.sh,16,"export NOMINAL6=$(python -c 'import json; print("","".join(json.load(open(""manifests/stage6_evaluation.json""))[""additional""]))')"
+scripts/s6_resume.sh,17,bash scripts/s6_launch.sh &
+scripts/s6_resume.sh,19,bash scripts/s6_nominal.sh &
+scripts/s6_resume.sh,25,python scripts/s6_recover.py
+scripts/s6_resume.sh,26,python scripts/s6_check.py
+scripts/s6_resume.sh,27,python scripts/s6_summary.py
+scripts/s6_continuous.sh,4,python scripts/s6_extension.py
+scripts/s6_continuous.sh,5,"k=$(python -c 'import json;print(next(iter(json.load(open(""diagnostics/stage6/registered_continuous.json"")))))')"
+scripts/s6_continuous.sh,9,bash scripts/s6_launch.sh
+scripts/s43_shared.sh,9, python scripts/s43_panel.py
+scripts/s43_shared.sh,14," MIN_FREE43=25500 python scripts/s43_guard.py ""$gpu"" || continue"
+scripts/s43_shared.sh,15," GPU=$gpu BENCH=base ./run ""s43_$job.py"" >""$d/shared_${job}_$gpu.log"" 2>&1 &"
+scripts/s6_monitor.sh,9, python scripts/s6_progress.py
+scripts/s6_monitor.sh,11,   python scripts/s6_recover.py
+scripts/s6_monitor.sh,12,   python scripts/s6_check.py
+scripts/s6_restart.sh,9,python scripts/s6_identity.py
+scripts/s6_restart.sh,10,python scripts/s6_extension.py
+scripts/s6_restart.sh,11,python scripts/s6_recover.py
+scripts/s6_restart.sh,16,work=$(python - <<'PY'
+scripts/s6_restart.sh,37," k=$(python -c 'import json; print(next(iter(json.load(open(""diagnostics/stage6/registered_continuous.json"")))))')"
+scripts/s6_restart.sh,39," GPUS6=""${gpus[*]}"" bash scripts/s6_launch.sh"
+scripts/s6_restart.sh,42," export NOMINAL6=$(python -c 'import json; print("","".join(json.load(open(""manifests/stage6_evaluation.json""))[""additional""]))')"
+scripts/s6_restart.sh,43," NGPUS=""${gpus[*]}"" bash scripts/s6_nominal.sh"
+scripts/s6_restart.sh,45,python scripts/s6_recover.py
+scripts/s6_finish.sh,8,python scripts/s6_recover.py
+scripts/s6_finish.sh,9,python - <<'PY'
+scripts/s6_finish.sh,16,python scripts/s6_check.py
+scripts/s6_finish.sh,17,python scripts/s6_assets.py
+scripts/s6_finish.sh,18,GPU=${GPU:-0} ./run s6_replay.py
+scripts/s6_finish.sh,19,python scripts/s6_summary.py
+scripts/s6_finish.sh,20,python scripts/s6_consistency.py
+scripts/s6_finish.sh,21,python scripts/s6_plot.py
+scripts/s43_run.sh,7,"GPU=0 BENCH=base ./run s43_semantics.py >""$d/semantics.log"" 2>&1"
+scripts/s43_run.sh,8,python scripts/s43_checks.py
+scripts/s43_run.sh,9,bash scripts/s43_shared.sh train
+scripts/s43_run.sh,11,bash scripts/s43_shared.sh predict
+scripts/s43_run.sh,12,python scripts/s43_metrics.py
+scripts/s43_run.sh,13,python scripts/s43_analysis.py
+scripts/s43_run.sh,14,python scripts/s43_equivalence.py
+scripts/s43_run.sh,15,python scripts/s43_paired.py
+scripts/s43_run.sh,16,bash scripts/s43_shared.sh roll
+scripts/s43_run.sh,17,python scripts/s43_roll_summary.py
+scripts/s43_run.sh,18,python scripts/s43_execution.py
+scripts/s43_run.sh,19,python scripts/s43_figures.py
+scripts/s43_run.sh,20,python scripts/s43_report.py
+scripts/s43_pack.sh,7,python - <<'PY'
+scripts/s6_preserve.sh,12,bash scripts/s6_finish.sh
+scripts/s6_preserve.sh,13,python scripts/s6_report.py
+scripts/s6_preserve.sh,14,python scripts/s6_pack.py
+scripts/s44_run.sh,6,"printf '%s\n' 0 1 2 4 | xargs -P4 -n1 bash -c './run s44_collect.py ""$0"" > experiments/s44/task""$0"".log 2>&1'"
+scripts/s44_run.sh,7,python scripts/s44_verify.py
+scripts/s6c_launch.sh,17,"   (GPU=$g BENCH=$b ./run s6c_eval.py && if [[ ""$b"" == base ]]; then GPU=$g BENCH=plus ./run s6c_eval.py; fi) >""$d/logs/${tag}_${g}_${i}_$(date +%s).log"" 2>&1 &"
+scripts/s6c_launch.sh,22,python scripts/s6c_registry.py
+scripts/s6c_monitor.sh,9, python scripts/s6c_registry.py
+scripts/s6c_monitor.sh,10, python scripts/s6c_verify.py
+scripts/s6c_monitor.sh,11, python scripts/s6c_stats.py
+scripts/s6c_finish.sh,8,python scripts/s6c_verify.py
+scripts/s6c_finish.sh,9,python scripts/s6c_stats.py
+scripts/s6c_finish.sh,10,python scripts/s6c_effects.py
+scripts/s6c_finish.sh,11,python scripts/s6c_plot.py
+scripts/s6c_finish.sh,12,python scripts/s6c_report.py
+scripts/s6c_finish.sh,13,python scripts/s6c_pack.py
+scripts/s6c_preserve.sh,8,bash scripts/s6c_finish.sh
+scripts/s45_train.sh,4,export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+scripts/s45_train.sh,5,python scripts/s45_fit.py one-0-42-96 deep-4-42-96
+scripts/s45_train.sh,6,python scripts/s45_classic.py &
+scripts/s45_train.sh,16,} | grep -vE '^(one-0|deep-4)-42-96$' | xargs -P5 -n14 python scripts/s45_fit.py
+scripts/s45_run.sh,4,export BENCH=base OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
+scripts/s45_run.sh,6,./run s45_pairs.py > diagnostics/stage45/logs/pairs 2>&1
+scripts/s45_run.sh,7,printf '%s\n' 0 1 2 4 | xargs -P4 -n1 ./run s45_reference.py >diagnostics/stage45/logs/reference 2>&1
+scripts/s45_run.sh,8,python scripts/s45_data.py
+scripts/s45_run.sh,9,bash scripts/s45_train.sh > diagnostics/stage45/logs/train 2>&1
+scripts/s45_run.sh,10,python scripts/s45_eval.py
+scripts/s45_run.sh,11,python scripts/s45_summary.py > diagnostics/stage45/summary.txt
+scripts/s45_run.sh,12,python scripts/s45_check.py
+scripts/s45_pack.sh,5,python - <<'PY'
+scripts/s46a_run.sh,6,"seq 0 61 | xargs -P${WORKERS46:-10} -n1 bash -c 'nice -n 15 ./run s46a_collect.py ""$0"" >diagnostics/stage46a/logs/s""$0"" 2>&1'"
+scripts/s46a_run.sh,7,"seq 0 61 | xargs -P${WORKERS46:-10} -n1 bash -c 'nice -n 15 ./run s46a_replay.py ""$0"" >diagnostics/stage46a/logs/check""$0"" 2>&1'"
+scripts/s46a_run.sh,8,python scripts/s46a_verify.py
+scripts/s46a_run.sh,9,python scripts/s46a_contact.py
+scripts/s46a_run.sh,10,python scripts/s46a_stats.py | tee diagnostics/stage46a/summary.txt
+scripts/s46b_train.sh,4,export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
+scripts/s46b_train.sh,6,echo 'local linear osc sat arx ct switch fir'| xargs -P6 -n1 nice -n 10 python scripts/s46b_classic.py
+scripts/s46b_train.sh,7,python scripts/s46b_neural.py kernel_full_42 causal_full_42
+scripts/s46b_train.sh,16,} | grep -vE '^(causal|kernel)_full_42$' | xargs -P12 -n3 nice -n 12 python scripts/s46b_neural.py
+scripts/s46b_extra.sh,4,export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
+scripts/s46b_extra.sh,5,./run s46b_robot.py >diagnostics/stage46b/logs/robot 2>&1
+scripts/s46b_extra.sh,6,python scripts/s46b_mech.py
+scripts/s46b_extra.sh,7,"printf '%s\n' mech+causal_{full,small}_{42,43,44} | xargs -P6 -n1 nice -n 12 python scripts/s46b_neural.py"
+scripts/s46b_controls.sh,4,export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
+scripts/s46b_controls.sh,5,"printf '%s\n' {osc,mech}+{mlp,gru}_full_{42,43,44} | xargs -P8 -n2 nice -n 12 python scripts/s46b_neural.py"
+scripts/s6c_additional.sh,11,PANEL6C=additional N6C=6 bash scripts/s6c_launch.sh extra &
+scripts/s6c_additional.sh,14,bash scripts/s6c_monitor.sh >>experiments/s6c/logs/extra_audit.log 2>&1 &
+scripts/s6c_additional.sh,18,bash scripts/s6c_finish.sh
+scripts/s46b_run.sh,4,export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python BENCH=base PYTHONHASHSEED=0
+scripts/s46b_run.sh,7,python scripts/s46b_data.py
+scripts/s46b_run.sh,8,"printf '%s\n' 8 9 14 15 26 27 34 35 | xargs -P6 -n1 nice -n 15 ./run s46b_reference.py > ""$d/logs/ref"" 2>&1"
+scripts/s46b_run.sh,9,"bash scripts/s46b_train.sh > ""$d/logs/train"" 2>&1"
+scripts/s46b_run.sh,10,"bash scripts/s46b_extra.sh > ""$d/logs/mech"" 2>&1"
+scripts/s46b_run.sh,11,"bash scripts/s46b_controls.sh > ""$d/logs/control"" 2>&1"
+scripts/s46b_run.sh,12,python scripts/s46b_eval.py
+scripts/s46b_run.sh,13,"python scripts/s46b_check.py | tee ""$d/logs/check"""
+scripts/s46b_run.sh,14,python scripts/s46b_recheck.py
+scripts/s46b_run.sh,15,python scripts/s46b_transfer.py
+scripts/s46b_run.sh,16,"python scripts/s46b_summary.py > ""$d/summary.txt"""
+scripts/s46c_fit.sh,4,export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+scripts/s46c_fit.sh,5,"printf '%s\n' mech+{force,velocity,accel}_{42,43,44} {mech,osc,pure}+{causal,mlp,gru,pod}_{42,43,44} | xargs -P14 -n1 nice -n 12 python scripts/s46c_fit.py"
+scripts/s46c_confirm.sh,5,python scripts/s46c_open.py
+scripts/s46c_confirm.sh,6,"echo A B C D E | xargs -P5 -n1 bash -c 'nice -n 14 ./run s46c_dynamic.py ""$0"" confirm'"
+scripts/s46c_confirm.sh,7,echo 46 47 | xargs -P2 -n1 nice -n 15 ./run s46c_reference.py
+scripts/s46c_run.sh,4,export BENCH=base PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
+scripts/s46c_run.sh,7,python scripts/s46c_audit.py
+scripts/s46c_run.sh,8,python scripts/s46c_transfer.py
+scripts/s46c_run.sh,9,python scripts/s46c_spectrum.py
+scripts/s46c_run.sh,11,    echo A B C D E | xargs -P5 -n1 nice -n 12 ./run s46c_dynamic.py
+scripts/s46c_run.sh,12,"    bash scripts/s46c_fit.sh > ""$d/logs/fit"" 2>&1"
+scripts/s46c_run.sh,13,    python scripts/s46c_freeze.py
+scripts/s46c_run.sh,15,    PYTHONPATH=scripts python -c 'from s46c_freeze import verify;verify()'
+scripts/s46c_run.sh,17,bash scripts/s46c_confirm.sh
+scripts/s46c_run.sh,18,python scripts/s46c_predict.py
+scripts/s46c_run.sh,19,python scripts/s46c_eval.py
+scripts/s46c_run.sh,20,"python scripts/s46c_summary.py | tee ""$d/summary.txt"""

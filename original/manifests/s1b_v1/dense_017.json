@@ -1,0 +1,81 @@
+{
+ "chunks": 689,
+ "episodes": [
+  {
+   "chunks": 81,
+   "key": "fca88ee110eafd52fb7c22bf53398ecfca2c99d31d788a400832fff587440caa",
+   "path": "feature_cache/s1b_v1/dense/fca88ee110eafd52fb7c22bf53398ecfca2c99d31d788a400832fff587440caa.pt",
+   "sha256": "2edd4e5ebdcc658f1915d3cb9937a2705c99935d54a2de8104bfac1998221981",
+   "split": "train",
+   "suite": "libero_10",
+   "task": "1"
+  },
+  {
+   "chunks": 77,
+   "key": "df8fe9dd314fcbe3058dfc9d0941a0d4bb5cd7d92d6da42802346dc3dab071a5",
+   "path": "feature_cache/s1b_v1/dense/df8fe9dd314fcbe3058dfc9d0941a0d4bb5cd7d92d6da42802346dc3dab071a5.pt",
+   "sha256": "8800e2ba67d8889b9a5e54141bd68e00a02f2d972164d7c802f4dcb5bc7150b3",
+   "split": "train",
+   "suite": "libero_10",
+   "task": "2"
+  },
+  {
+   "chunks": 81,
+   "key": "b005ea9c14dd049ace9eb6de01a99b26b7f326c6a9e732c432cdb3a7e56b0b79",
+   "path": "feature_cache/s1b_v1/dense/b005ea9c14dd049ace9eb6de01a99b26b7f326c6a9e732c432cdb3a7e56b0b79.pt",
+   "sha256": "d1c0be0bff547ae1587a10e5e854e608ec1aad010c481677a80dc05b93240f17",
+   "split": "train",
+   "suite": "libero_10",
+   "task": "2"
+  },
+  {
+   "chunks": 135,
+   "key": "510c95a2bf757c95028587911aafe70592c08fcac096b0ca78947b896e806845",
+   "path": "feature_cache/s1b_v1/dense/510c95a2bf757c95028587911aafe70592c08fcac096b0ca78947b896e806845.pt",
+   "sha256": "6f4317342277a8f0ecc5b0258ace981c8aa039dd8c110de229fe9fbb0ad6e58e",
+   "split": "train",
+   "suite": "libero_10",
+   "task": "8"
+  },
+  {
+   "chunks": 82,
+   "key": "3c01f866eb41e42fd20c7f24f1f27a6475228b2077ca788acb607fb85e1b7e41",
+   "path": "feature_cache/s1b_v1/dense/3c01f866eb41e42fd20c7f24f1f27a6475228b2077ca788acb607fb85e1b7e41.pt",
+   "sha256": "191c049641188f60a23facf3abe67889518a005f039e166cab253d776e786fa5",
+   "split": "train",
+   "suite": "libero_10",
+   "task": "6"
+  },
+  {
+   "chunks": 84,
+   "key": "dbbd3630f6bbf4ff6b5fe88590402e6f8142a28cbb12d55cad628fd38a7d4949",
+   "path": "feature_cache/s1b_v1/dense/dbbd3630f6bbf4ff6b5fe88590402e6f8142a28cbb12d55cad628fd38a7d4949.pt",
+   "sha256": "9435d9ea16eb121a34718649f14af3a0ae773614ca111423f9066da8b15a4be6",
+   "split": "train",
+   "suite": "libero_10",
+   "task": "7"
+  },
+  {
+   "chunks": 56,
+   "key": "562c778cca88a2cbde31323e6b260a76ee214d7767f4d177de4f551c65e3d127",
+   "path": "feature_cache/s1b_v1/dense/562c778cca88a2cbde31323e6b260a76ee214d7767f4d177de4f551c65e3d127.pt",
+   "sha256": "be41909a261bdaf64b75e9e9d98e91f56313e2fb0f615153fcd2e1ccfbc21ed4",
+   "split": "train",
+   "suite": "libero_10",
+   "task": "5"
+  },
+  {
+   "chunks": 93,
+   "key": "f78cd22c036f63d7b2c48df799d53e7b4b53f955830c8c6d561f69c90f5638eb",
+   "path": "feature_cache/s1b_v1/dense/f78cd22c036f63d7b2c48df799d53e7b4b53f955830c8c6d561f69c90f5638eb.pt",
+   "sha256": "ed3576188d5bfb0f5ef88ef8a3c431d8fb83ccd3a7e34e168933478c0e5a2bda",
+   "split": "train",
+   "suite": "libero_10",
+   "task": "4"
+  }
+ ],
+ "plan": "2e7f32a7f6d70cec56251d2819aba6a4ee2f839a4b5d34adf4e2e051ff835a54",
+ "shard": 17,
+ "source": "6435ba0e995d5f8385f8ec2d9a31fb26da49c1176af5fbf7b86c540d7f1bb831",
+ "version": "s1b_v1"
+}

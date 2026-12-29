@@ -1,0 +1,18 @@
+{
+ "chunks": 72,
+ "episodes": [
+  {
+   "chunks": 72,
+   "key": "aea3aafe58c8172843292df75d0a4ec82eec002700c5494ee95fe097bcfd1c7b",
+   "path": "feature_cache/s1b_v1/dense/aea3aafe58c8172843292df75d0a4ec82eec002700c5494ee95fe097bcfd1c7b.pt",
+   "sha256": "1eadac03c5dd9e1c68a7539533b2d41725df9387e1757cefe31f24b21b1d2363",
+   "split": "train",
+   "suite": "libero_10",
+   "task": "4"
+  }
+ ],
+ "plan": "2e7f32a7f6d70cec56251d2819aba6a4ee2f839a4b5d34adf4e2e051ff835a54",
+ "shard": 0,
+ "source": "40e014ad56148f3268fc19299f311265a16373186f22304293304a0911331af3",
+ "version": "s1b_v1"
+}

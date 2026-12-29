@@ -1,0 +1,319 @@
+{
+  "stage": "1-A",
+  "date_utc": "2026-12-29",
+  "allocation": {
+    "gpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "permission": "user confirmed concurrent use of all four",
+    "last_date": "2026-12-30",
+    "cutoff_time": null
+  },
+  "dataset": {
+    "id": "openvla/modified_libero_rlds",
+    "sha": "6ce6aaaaabdbe590b1eef5cd29c0d33f14a08551",
+    "license": "mit",
+    "version": "1.0.0",
+    "local_root": "datasets/rlds",
+    "source_split": "train",
+    "shard_index": "manifests/expert/source.json",
+    "sha256_verified_shards": 96
+  },
+  "checkpoint": "moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10",
+  "checkpoint_sha": "638918f3d1c2e43a39a8a20772bdb8b91835e4b7",
+  "dependencies": "manifests/research_manifest.json",
+  "protocols": {
+    "A_distillation": {
+      "index": "tables/A_distillation.csv",
+      "episodes": 12,
+      "chunks": 176
+    },
+    "C_nominal": {
+      "index": "tables/C_nominal.csv",
+      "episodes": 20,
+      "chunks": 409
+    },
+    "D_plus": {
+      "index": "tables/D_plus.csv",
+      "episodes": 38,
+      "chunks": 834
+    },
+    "B_expert": {
+      "index": "tables/expert_episodes.csv",
+      "features": "tables/expert_features.csv",
+      "totals": [
+        {
+          "suite": "all",
+          "split": "train",
+          "tasks": 40,
+          "episodes": 1357,
+          "steps": 219331,
+          "chunks": 28012,
+          "masked": 4765,
+          "arm_values_clipped": 21596,
+          "cache_bytes": 12878182447
+        },
+        {
+          "suite": "all",
+          "split": "val",
+          "tasks": 40,
+          "episodes": 168,
+          "steps": 27266,
+          "chunks": 3480,
+          "masked": 574,
+          "arm_values_clipped": 2773,
+          "cache_bytes": 1599884472
+        },
+        {
+          "suite": "all",
+          "split": "test",
+          "tasks": 40,
+          "episodes": 168,
+          "steps": 26868,
+          "chunks": 3426,
+          "masked": 540,
+          "arm_values_clipped": 2476,
+          "cache_bytes": 1575073080
+        },
+        {
+          "suite": "all",
+          "split": "all",
+          "tasks": 40,
+          "episodes": 1693,
+          "steps": 273465,
+          "chunks": 34918,
+          "masked": 5879,
+          "arm_values_clipped": 26845,
+          "cache_bytes": 16053139999
+        }
+      ]
+    }
+  },
+  "split_rule": "group by suite and task, sort by SHA256 of float32 state + q + raw action. First round(10%) test, next same count validation, rest training. Exact prior test initial joint matches forced to test (none).",
+  "timing": "observation before action, 20 Hz, starts 0:8:T, right repeat padding with valid mask",
+  "features": {
+    "hidden": [
+      8,
+      7,
+      4096
+    ],
+    "dtype": "bfloat16",
+    "batch_max": 12,
+    "images": "RLDS oriented JPEG pair, Lanczos3 224, OFT center crop",
+    "targets": "raw simulator, normalized OFT and decoded clipped expert actions",
+    "normalization": "per-suite *_no_noops masked q01/q99 arm and open=1 gripper"
+  },
+  "verification": {
+    "pilot": [
+      {
+        "key": "aea3aafe58c8172843292df75d0a4ec82eec002700c5494ee95fe097bcfd1c7b",
+        "suite": "libero_10",
+        "head_error": 0,
+        "single_hidden_error": 0.0,
+        "batch_action_max": 0.0078125,
+        "batch_hidden_cos": 0.9999999403953552,
+        "batch": 12
+      },
+      {
+        "key": "25e792b1eb33284c1b66a9439eb6264f1e4ecb4a4acdabb797c559c6e1e3fca1",
+        "suite": "libero_goal",
+        "head_error": 0,
+        "single_hidden_error": 0.0,
+        "batch_action_max": 0.0078125,
+        "batch_hidden_cos": 0.9999999403953552,
+        "batch": 12
+      },
+      {
+        "key": "17b2c1d1ccc6e32f7901b2f4c757c17bb7e9c3c17b43510ec5f3c2b4e70fc42a",
+        "suite": "libero_object",
+        "head_error": 0,
+        "single_hidden_error": 0.0,
+        "batch_action_max": 0.0234375,
+        "batch_hidden_cos": 0.9999999403953552,
+        "batch": 12
+      },
+      {
+        "key": "a2c1ecfb21e9925d655e7ac6b29ed888c461305918f4efb17c95ac7c71ef939d",
+        "suite": "libero_spatial",
+        "head_error": 0,
+        "single_hidden_error": 0.0,
+        "batch_action_max": 0.0078125,
+        "batch_hidden_cos": 0.9999999403953552,
+        "batch": 12
+      }
+    ],
+    "statistics": {
+      "libero_10": {
+        "action_q01": 0.0,
+        "action_q99": 0.0,
+        "action_mean": 0.0,
+        "proprio_q01": 0.0,
+        "proprio_q99": 0.0,
+        "proprio_mean": 0.0
+      },
+      "libero_goal": {
+        "action_q01": 0.0,
+        "action_q99": 0.0,
+        "action_mean": 6.183981895446777e-07,
+        "proprio_q01": 0.0,
+        "proprio_q99": 0.0,
+        "proprio_mean": 2.5510787963867188e-05
+      },
+      "libero_object": {
+        "action_q01": 0.0,
+        "action_q99": 0.0,
+        "action_mean": 0.0,
+        "proprio_q01": 0.0,
+        "proprio_q99": 0.0,
+        "proprio_mean": 0.0
+      },
+      "libero_spatial": {
+        "action_q01": 0.0,
+        "action_q99": 0.0,
+        "action_mean": 8.940696716308594e-07,
+        "proprio_q01": 0.0,
+        "proprio_q99": 0.0,
+        "proprio_mean": 6.556510925292969e-06
+      }
+    },
+    "replay": [
+      {
+        "key": "aea3aafe58c8172843292df75d0a4ec82eec002700c5494ee95fe097bcfd1c7b",
+        "suite": "libero_10",
+        "candidates": 100,
+        "initial_joint_error": 0.019859490320008538,
+        "replayed": false,
+        "candidate": 45,
+        "img_mae": [
+          46.77079772949219,
+          7.6630503336588545
+        ],
+        "wrist_mae": [
+          25.267567952473957,
+          10.28045654296875
+        ]
+      },
+      {
+        "key": "25e792b1eb33284c1b66a9439eb6264f1e4ecb4a4acdabb797c559c6e1e3fca1",
+        "suite": "libero_goal",
+        "candidates": 50,
+        "initial_joint_error": 0.016521074310436715,
+        "replayed": false,
+        "candidate": 29,
+        "img_mae": [
+          73.97093200683594,
+          7.8460947672526045
+        ],
+        "wrist_mae": [
+          82.11434427897136,
+          14.705347696940104
+        ]
+      },
+      {
+        "key": "17b2c1d1ccc6e32f7901b2f4c757c17bb7e9c3c17b43510ec5f3c2b4e70fc42a",
+        "suite": "libero_object",
+        "candidates": 50,
+        "initial_joint_error": 0.01906270834530064,
+        "replayed": false,
+        "candidate": 35,
+        "img_mae": [
+          54.25464884440104,
+          38.92523193359375
+        ],
+        "wrist_mae": [
+          74.2031962076823,
+          44.43817138671875
+        ]
+      },
+      {
+        "key": "a2c1ecfb21e9925d655e7ac6b29ed888c461305918f4efb17c95ac7c71ef939d",
+        "suite": "libero_spatial",
+        "candidates": 100,
+        "initial_joint_error": 0.006657186316724021,
+        "replayed": false,
+        "candidate": 43,
+        "img_mae": [
+          70.93967692057292,
+          7.012705485026042
+        ],
+        "wrist_mae": [
+          75.24622090657552,
+          12.025395711263021
+        ]
+      }
+    ],
+    "alignment": "tables/expert_alignment.csv",
+    "prefix": "tables/expert_prefix.csv",
+    "all_cache": "PASS"
+  },
+  "throughput": {
+    "download": {
+      "bytes": 10230648737,
+      "seconds": 114.17141177132726,
+      "MB_s": 89.60779741859425
+    },
+    "workers": [
+      {
+        "run": "pilot",
+        "wall_s": 3.8865538462996483,
+        "load_s": 5.251704465597868,
+        "episodes": 4,
+        "chunks": 73,
+        "chunks_s": 18.782706450729513,
+        "peak_allocated": 16274452992
+      },
+      {
+        "run": "full0",
+        "wall_s": 207.41834718361497,
+        "load_s": 4.943530090153217,
+        "episodes": 287,
+        "chunks": 9256,
+        "chunks_s": 44.62478910704182,
+        "peak_allocated": 16281477632
+      },
+      {
+        "run": "full1",
+        "wall_s": 189.4262392707169,
+        "load_s": 5.56939160823822,
+        "episodes": 442,
+        "chunks": 8636,
+        "chunks_s": 45.59030487670683,
+        "peak_allocated": 16281477632
+      },
+      {
+        "run": "full2",
+        "wall_s": 189.6538660377264,
+        "load_s": 5.921818092465401,
+        "episodes": 457,
+        "chunks": 8468,
+        "chunks_s": 44.649762100370396,
+        "peak_allocated": 16279380480
+      },
+      {
+        "run": "full3",
+        "wall_s": 188.01928509771824,
+        "load_s": 6.08177400752902,
+        "episodes": 503,
+        "chunks": 8485,
+        "chunks_s": 45.12834944346341,
+        "peak_allocated": 16279380480
+      }
+    ],
+    "aggregate_seconds_estimate": 207.41834712028503,
+    "aggregate_chunks_s_estimate": 167.9938177300818
+  },
+  "hashes": {
+    "tables/features.csv": "b8b0bce36fbbe8160ec7bf513ee90efd1989b1620a35817d73651ea4a9564a7a",
+    "tables/expert_episodes.csv": "09b4522920460e654542f853f0882e46f726eb6dd518fcf13967c370724966c5",
+    "tables/expert_features.csv": "5870b5a23442fc8cba185ca4d4682ea3a79c9131ba09bafdbbc5c7aaee23f563",
+    "tables/expert_dataset_summary.csv": "f4d2a5fa008b74cab8cd711b8ee8ef7408e15bb5b9c6c47aebe4e1fa1899ecde",
+    "manifests/expert/source.json": "cbabd1465af6b84a0d9a3a72b0f30a31223914f4057547208f7365c35b0f7322",
+    "scripts/expert_io.py": "08174d46db61a25ddc85aea71257459900a6adcf90c6ce73bcb01d205ad74c8e",
+    "scripts/expert_extract.py": "156654f5ad1f9e4b419e7e7db78e1dab00eaca4686f389393fd1ae40da01a5b6",
+    "scripts/expert_index.py": "c79f528f5a30cb62f9f67e32563e8dd58c80d0e645a0caf73ee171b7731ff9a5",
+    "datasets/expert.py": "9cbac9661a8e22faa25f651575067cf8eaf4d1d63a55ee44fc72f5ba65b8f813"
+  }
+}

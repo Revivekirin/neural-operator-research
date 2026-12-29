@@ -1,0 +1,148 @@
+{
+  "stage": 0,
+  "date_utc": "2026-12-29",
+  "window": "2026-12-29 through 2026-12-30, cutoff time unconfirmed",
+  "root": "/home/jhkim/guest/ManiSkill/vla_adaptive_control/action_operator_research",
+  "dependency_root": "/home/jhkim/guest/ManiSkill/vla_adaptive_control/libero_operator_analysis",
+  "repos_relative_to_dependency_root": {
+    ".runtime/base": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    ".runtime/plus": "4976dc30028e805ff8094b55501d532c48fec182",
+    "../track_b/.runtime/oft": "e4287e94541f459edc4feabc4e181f537cd569a8",
+    "../track_b/.runtime/transformers": "bc339d9ad707454c0c115970db43c260067c61ab",
+    "../../../RLinf": "6bdb3a99864dc93bb5076e5167118ca78e97d066"
+  },
+  "environment": {
+    "torch": "2.11.0+cu130",
+    "numpy": "1.26.4",
+    "robosuite": "1.4.1",
+    "mujoco": "3.3.7",
+    "timm": "0.9.10",
+    "tensorflow-cpu": "2.18.1",
+    "tokenizers": "0.19.1",
+    "python": "3.11.14",
+    "cuda": "13.0",
+    "transformers_source": "4.40.1 OFT fork"
+  },
+  "checkpoint": "moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10",
+  "revision": "638918f3d1c2e43a39a8a20772bdb8b91835e4b7",
+  "weights": {
+    ".runtime/hub/README.md": "8855f7d4f2021a75326b6ee8c7d819f1baaf77afb3c58bc1872a1f400695b85b",
+    ".runtime/hub/action_head--300000_checkpoint.pt": "f9647226ca9a1ee64ff8ed1ec380c89110afc6fc2bf6d0ae463cc4023165b4dc",
+    ".runtime/hub/added_tokens.json": "ab43123267b190cb7990bc9f2ae4ad32dcb7ed029fb0fccb1b4e062c6f54a2a1",
+    ".runtime/hub/config.json": "edd5c5cf6d7927e07465cf086ebe41f7b3ec8f3b128a51f71d6db14dad7ad8b1",
+    ".runtime/hub/dataset_statistics.json": "6ec6ef68d0d5bae4cb5f9fc9acb715a22b9f4545e9e9b300d0d88695cd7afec3",
+    ".runtime/hub/generation_config.json": "67fbe17b12e8beb5be98eb911483971cc78589e51a37ac0cce9cd499d06a8bf1",
+    ".runtime/hub/lora_adapter/README.md": "1acb533904cd9931276014499b51c98c0fc8e3eab8962de7b971547116068383",
+    ".runtime/hub/lora_adapter/adapter_config.json": "dfcbad210b6c953252f5c959c694a033c2df9a0092e14ef67ee4e24c0256c5a7",
+    ".runtime/hub/model-00001-of-00004.safetensors": "8b30a7951e68703e1731957190d9f1d6e1eaa82f05b53909608eb0510875b11d",
+    ".runtime/hub/model-00002-of-00004.safetensors": "af4773166950ddda1da6b3c5367796a52e7d5e7216f97041d9ad0721a25e53fe",
+    ".runtime/hub/model-00003-of-00004.safetensors": "5a62791dd46ec4a85b353920aa07eff3582ceb5e9b6b853ad0f38de36fcab75d",
+    ".runtime/hub/model-00004-of-00004.safetensors": "a877e3fece1feafb80f59f91585ce04379ee39e2bf9a25cb7b4acf237e896e60",
+    ".runtime/hub/model.safetensors.index.json": "ca8b53fed8133ee2afcd2fc483de8febf7f5bb0f6bcb09f91189772e59e8f659",
+    ".runtime/hub/preprocessor_config.json": "bd024783fb785cbdfe35b710b621c5e8678d4c157a9ba625675e67d40d1757da",
+    ".runtime/hub/processor_config.json": "167e026d8121f6cb0bf5c18310b97ba8139152f970822bb3824213bd37dc7a76",
+    ".runtime/hub/proprio_projector--300000_checkpoint.pt": "1792c6e19381d3c7c814e2d49836a855d3a38b0693919416f52b3c5af39505c8",
+    ".runtime/hub/special_tokens_map.json": "cb90ee5cf5793aa444039af9795b00db59d3fef8942e7eca9cf1990bab370d61",
+    ".runtime/hub/tokenizer.json": "8f5e2869e1807b8bb3c7717a294539c37e9de5d728ad60e31ef57e83cc5ea527",
+    ".runtime/hub/tokenizer.model": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347",
+    ".runtime/hub/tokenizer_config.json": "f5f1d3ed015ebb71cf11686ff00bc8e0c25957bbf3952f95312cecc9b168fbea"
+  },
+  "config": {
+    "checkpoint": "638918f3d1c2e43a39a8a20772bdb8b91835e4b7",
+    "method": "frozen",
+    "warmup": 10,
+    "horizon": 8,
+    "seed": 7,
+    "cache_version": 1,
+    "dtype": "bfloat16",
+    "history": 8,
+    "precision_check": "exact"
+  },
+  "config_sha256": "a7f86dac3f109a56bca05cad528de8e4f40965f8304a19ec330388009932dccd",
+  "index": "tables/features.csv",
+  "index_sha256": "b8b0bce36fbbe8160ec7bf513ee90efd1989b1620a35817d73651ea4a9564a7a",
+  "splits": {
+    "train": {
+      "episodes": 10,
+      "queries": 149
+    },
+    "val": {
+      "episodes": 2,
+      "queries": 27
+    },
+    "test": {
+      "episodes": 58,
+      "queries": 1243
+    }
+  },
+  "bench": {
+    "queries": 1419,
+    "median_ms": 53.58184051513672,
+    "p95_ms": 62.066932678222656,
+    "seconds": 96.60245360434055,
+    "qps": 14.689067896886641,
+    "peak_bytes": 16128579584,
+    "cache_bytes": 654512362,
+    "load_s": 14.748822394758463
+  },
+  "rollouts": [
+    {
+      "key": "libero_spatial_0_Camera_0",
+      "mode": "plus",
+      "task": 609,
+      "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_0_0_100_2_354_initstate_0",
+      "load_s": 18.157903663814068,
+      "wall_s": 33.241235345602036,
+      "loop_s": 29.502772632986307,
+      "steps": 72,
+      "hz": 2.4404485942957987,
+      "success": true,
+      "commands_identical": true,
+      "initial_and_post_verified": true,
+      "peak_bytes": 16127133184,
+      "gpu": "1"
+    },
+    {
+      "key": "libero_spatial_0_Original_0",
+      "mode": "base",
+      "task": 0,
+      "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+      "load_s": 15.823818255215883,
+      "wall_s": 34.00544085353613,
+      "loop_s": 30.005760803818703,
+      "steps": 78,
+      "hz": 2.5995008261904586,
+      "success": true,
+      "commands_identical": true,
+      "initial_and_post_verified": true,
+      "peak_bytes": 16107761664,
+      "gpu": "2"
+    },
+    {
+      "key": "libero_spatial_1_Robot_0",
+      "mode": "plus",
+      "task": 317,
+      "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_382",
+      "load_s": 18.157903663814068,
+      "wall_s": 71.94503305479884,
+      "loop_s": 70.1402872800827,
+      "steps": 220,
+      "hz": 3.136571128109309,
+      "success": false,
+      "commands_identical": true,
+      "initial_and_post_verified": true,
+      "peak_bytes": 16127133184,
+      "gpu": "1"
+    }
+  ],
+  "replay": {
+    "episodes": 70,
+    "queries": 1419,
+    "max_abs": 0,
+    "wall_s": 0.7862943150103092,
+    "peak_bytes": 383442944
+  },
+  "registry": "tables/experiment_registry.csv",
+  "catalog": "tables/catalog.csv",
+  "training": "NOT RUN"
+}

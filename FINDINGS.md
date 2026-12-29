@@ -1,0 +1,6 @@
+# Findings by question
+
+* Action reconstruction and success diverged. Step QR reduced normalized validation MAE from 0.02822 to 0.02302, yet QR and standard solved the same 23 of 40 Stage 6 confirmation scenes. Token QR lost four previously solved scenes. See original/reports/stage6_generalization.md.
+* On v1 local linear prediction was strong on unseen initial conditions. A small causal advantage at 10 Hz did not persist under combined shifts. On v2 OSC + causal reached 2.646 mm but transferred at 25.863 mm on v1. See stage45_forward_operator.md and stage46b_physics_operator.md.
+* On the development v2 test, adding a causal residual reduced mechanical TCP error from 4.776 to 2.464 mm. On 180 fresh nominal branches from two resets of one task, Mechanical + MLP averaged 2.126 mm and Mechanical + Causal 2.167 mm. Each led on one reset. Dynamic matrices and internal residual placement gave mixed results. Long recursive error remains. See stage46c_mechanical_robustness.md.
+* Prefix-only inputs enforce command causality for fixed initial conditions and grids. Offline full-history POD sees future commands. Low empirical SVD projection error supplies no proof of Kolmogorov n-width. Forward accuracy alone supplies no stability or inverse feasibility guarantee.

@@ -1,0 +1,57 @@
+{
+  "version": "s1b_v1",
+  "sets": [
+    {
+      "name": "early",
+      "episodes": 100,
+      "chunks": 2266,
+      "sha256": "969f8a038ddbcf3c90bdb1d07999fcd382e1298b0d83d22ca662943c18d15145"
+    },
+    {
+      "name": "early_val",
+      "episodes": 40,
+      "chunks": 872,
+      "sha256": "a2bafb12112b6310512ca20dd443def5aa9835fa85c9ad4a615eb4492b5c2992"
+    },
+    {
+      "name": "train10k",
+      "episodes": 464,
+      "chunks": 9994,
+      "sha256": "55408ab950046f947f51e298d599e083502fa5c66a4583eee6dcdd3cfc8f8b74"
+    },
+    {
+      "name": "train_nonoverlap",
+      "episodes": 1357,
+      "chunks": 28012,
+      "sha256": "c810b8d265f82d4b139bffb36173e6b2c43c4f3a437cd630b516a083c9e38f94"
+    },
+    {
+      "name": "train30k",
+      "episodes": 1357,
+      "chunks": 30000,
+      "sha256": "31b642f1e103af0b92ef42f0f1d8441033512089e57bd9684c39f6e160822772"
+    },
+    {
+      "name": "train100k",
+      "episodes": 1357,
+      "chunks": 100000,
+      "sha256": "9046d9138c277f18f177e4d06eefc065776ec39dcf15696439838cf4352ce30b"
+    },
+    {
+      "name": "validation",
+      "episodes": 168,
+      "chunks": 3480,
+      "sha256": "2df0cdc02c72085b4b2b413a415aeb02c29aae49511c340bcd07334ffb129c02"
+    },
+    {
+      "name": "expert_test",
+      "episodes": 168,
+      "chunks": 3426,
+      "sha256": "3fddb175533a9b3b7eb63a0ba2a22a99d8e991ca66c7bf54dc2db5db7e5a22cb"
+    }
+  ],
+  "feature_files": 4813,
+  "feature_bytes": 49925125777,
+  "plan": "2e7f32a7f6d70cec56251d2819aba6a4ee2f839a4b5d34adf4e2e051ff835a54",
+  "checkpoint": "638918f3d1c2e43a39a8a20772bdb8b91835e4b7"
+}

@@ -1,0 +1,234 @@
+{
+ "chunks": 976,
+ "episodes": [
+  {
+   "chunks": 44,
+   "key": "62a3350069158a243425ffc2904b94beaeed331beefc4f546b8f9e01e2dab9b8",
+   "path": "feature_cache/s1b_v1/dense/62a3350069158a243425ffc2904b94beaeed331beefc4f546b8f9e01e2dab9b8.pt",
+   "sha256": "d928326b399c1fae0f91904d850c7aa5b89f1344be1870ec20eeca95bf04e914",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "5"
+  },
+  {
+   "chunks": 30,
+   "key": "81c33b5a02d16e8bdc52dc7c6cbe1c4725d51818d3966ebc018b870deec577d0",
+   "path": "feature_cache/s1b_v1/dense/81c33b5a02d16e8bdc52dc7c6cbe1c4725d51818d3966ebc018b870deec577d0.pt",
+   "sha256": "23e878f7f4fb25c9cc4f9d0a42fabc654e55b172496482fec298b3dcd4dc3cc9",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "8"
+  },
+  {
+   "chunks": 40,
+   "key": "693923e277f2c6cf8cfea43262e9bd676a897cb6c8711147359afed6ba470e85",
+   "path": "feature_cache/s1b_v1/dense/693923e277f2c6cf8cfea43262e9bd676a897cb6c8711147359afed6ba470e85.pt",
+   "sha256": "c78b2a2c0bc24fa21c09b840d65fcad0ccd52758531f92ca04e7446686b598ec",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "6"
+  },
+  {
+   "chunks": 41,
+   "key": "6b4788d0c6fbded20cd06359c493229291ba6c4904e3baa6a2f43debf4cae0b4",
+   "path": "feature_cache/s1b_v1/dense/6b4788d0c6fbded20cd06359c493229291ba6c4904e3baa6a2f43debf4cae0b4.pt",
+   "sha256": "6f62073a56c9d45fd8afd4e6121a2ae0bee05e79adcb3699f4308fd348de5209",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "6"
+  },
+  {
+   "chunks": 53,
+   "key": "658539113d0389ccb2448917e424c66def763bc001924d427ef2c3c249053fd0",
+   "path": "feature_cache/s1b_v1/dense/658539113d0389ccb2448917e424c66def763bc001924d427ef2c3c249053fd0.pt",
+   "sha256": "717f03b375d9111214a3b46d64f4396135259263a473730356f3ed0f61966bd2",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "4"
+  },
+  {
+   "chunks": 36,
+   "key": "db76e22577dc0881e4fa1f7419ad4492466a2c1f926f16ca575abe3083ccfc8a",
+   "path": "feature_cache/s1b_v1/dense/db76e22577dc0881e4fa1f7419ad4492466a2c1f926f16ca575abe3083ccfc8a.pt",
+   "sha256": "cfab09461893ad69757a814186d7a6ca9bf9fec84891e685ad5763fa092e7faa",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "3"
+  },
+  {
+   "chunks": 40,
+   "key": "4a331d4923f05f0c234fbbf17dc9b99b7f07a76caad01764150faf3f0220d4d7",
+   "path": "feature_cache/s1b_v1/dense/4a331d4923f05f0c234fbbf17dc9b99b7f07a76caad01764150faf3f0220d4d7.pt",
+   "sha256": "85a8ad9c16d5f428c43470fe265a345dc211c522c7071ded654ea88bfee255b6",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "9"
+  },
+  {
+   "chunks": 42,
+   "key": "bc14c794ac4b97c309fa7e4853abfd32bc56a41cb96bd8de7a54b3f7d6ab3435",
+   "path": "feature_cache/s1b_v1/dense/bc14c794ac4b97c309fa7e4853abfd32bc56a41cb96bd8de7a54b3f7d6ab3435.pt",
+   "sha256": "d3b89a38e319c45d29d7221f8122cbb0a966549a9df78992df2623a355eb0c6a",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "9"
+  },
+  {
+   "chunks": 39,
+   "key": "b97c67ab1d03d54e2a13379c04fb12ebf1a7a26d453290d9bd125377bed448f7",
+   "path": "feature_cache/s1b_v1/dense/b97c67ab1d03d54e2a13379c04fb12ebf1a7a26d453290d9bd125377bed448f7.pt",
+   "sha256": "b0f454189439545fba9e35af2a4943edf9b8a5a27600564e2da72d7c8f5773ce",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "2"
+  },
+  {
+   "chunks": 37,
+   "key": "7646b17090ee3889ceb03a0f2a0bb7cc13a1ee813f22055aa6c2aa6247cd306b",
+   "path": "feature_cache/s1b_v1/dense/7646b17090ee3889ceb03a0f2a0bb7cc13a1ee813f22055aa6c2aa6247cd306b.pt",
+   "sha256": "ccc0361dab9230bfdbb4a7faa9934b537dd4a80db2271b56cb3acca6d11b3db2",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "2"
+  },
+  {
+   "chunks": 42,
+   "key": "659876083e46d4bde501e99ecf26b0c7b6ab5374a4ba17755299f2e017431d4f",
+   "path": "feature_cache/s1b_v1/dense/659876083e46d4bde501e99ecf26b0c7b6ab5374a4ba17755299f2e017431d4f.pt",
+   "sha256": "6e8661fc0631b530f9ec5e5c6bb8f10405590583fc41ddd02d677609eea8ae91",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "1"
+  },
+  {
+   "chunks": 38,
+   "key": "d212a9533db86f0a986af520327eac362025247e32927718ed96c6c5ab1c0e0a",
+   "path": "feature_cache/s1b_v1/dense/d212a9533db86f0a986af520327eac362025247e32927718ed96c6c5ab1c0e0a.pt",
+   "sha256": "ade36de28592bd8bb7ba07a5bd19e6325090103aca0082ebf2fae2d94bf23523",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "5"
+  },
+  {
+   "chunks": 31,
+   "key": "b5fa4599b402b4b646a46283328f7b419d41f0e830395e6e8de19b1742283d5e",
+   "path": "feature_cache/s1b_v1/dense/b5fa4599b402b4b646a46283328f7b419d41f0e830395e6e8de19b1742283d5e.pt",
+   "sha256": "64e57b2c3e65ec9f09be465bd85f84f3daac3d4067e6695d4c3dde9af57faa34",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "5"
+  },
+  {
+   "chunks": 32,
+   "key": "b79028d92e6df43edfe12a90b9ba6b61d8f9c8775864bf8d23eaf8c7935d6f91",
+   "path": "feature_cache/s1b_v1/dense/b79028d92e6df43edfe12a90b9ba6b61d8f9c8775864bf8d23eaf8c7935d6f91.pt",
+   "sha256": "0fda02ff1361e7881ff065f1dba35c02bed877b1fd22cd1d2b185e432bc16e0a",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "2"
+  },
+  {
+   "chunks": 61,
+   "key": "9b954da76d05d04c8e831af13f30b7236db3ee59baf0d04d5b12ed7ccdbe6854",
+   "path": "feature_cache/s1b_v1/dense/9b954da76d05d04c8e831af13f30b7236db3ee59baf0d04d5b12ed7ccdbe6854.pt",
+   "sha256": "5c4324bee82db56e0e9701e568d2542e3946dc7f2cb1c8beb7a09a0b96ce1767",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "9"
+  },
+  {
+   "chunks": 30,
+   "key": "612dd03a736a90e48e90ff5f963fff64910c1ddea3f6713b04a4411864cab0b4",
+   "path": "feature_cache/s1b_v1/dense/612dd03a736a90e48e90ff5f963fff64910c1ddea3f6713b04a4411864cab0b4.pt",
+   "sha256": "26edec4a419e5d1abdeae476c928ecac4020fbbca2321c9e9fa1ebd096823cd9",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "0"
+  },
+  {
+   "chunks": 31,
+   "key": "883dd520d64785dd5d26a2898da4ff1948732cd3d2c929923ea6b97d7fbc75b6",
+   "path": "feature_cache/s1b_v1/dense/883dd520d64785dd5d26a2898da4ff1948732cd3d2c929923ea6b97d7fbc75b6.pt",
+   "sha256": "79cc10ed17d1bb32611c8d76fdf5c49b2e77c1b8fef62fcf61a8aff24e54d0ac",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "3"
+  },
+  {
+   "chunks": 45,
+   "key": "4ad7160d9198d143910d18539867ebaefd9ccc9facb37f6a0c83867ce4fffe70",
+   "path": "feature_cache/s1b_v1/dense/4ad7160d9198d143910d18539867ebaefd9ccc9facb37f6a0c83867ce4fffe70.pt",
+   "sha256": "9bbb0dea1dddb3f05122c2e28f98a16eff5d27964346b3ae67ecaf18e8c0e2da",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "4"
+  },
+  {
+   "chunks": 49,
+   "key": "b0be77d863f01e6798ca95b8dacabc9928ee5514758d5d75e2170d79e5169fe0",
+   "path": "feature_cache/s1b_v1/dense/b0be77d863f01e6798ca95b8dacabc9928ee5514758d5d75e2170d79e5169fe0.pt",
+   "sha256": "65803dfca30c29a8e97a931de7a4edbc457b48fd90b37016232407311ed7d457",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "1"
+  },
+  {
+   "chunks": 37,
+   "key": "f04181d0f18437b8141561014aee01b92404b7e60d5df04aa503c86c49e4c9e8",
+   "path": "feature_cache/s1b_v1/dense/f04181d0f18437b8141561014aee01b92404b7e60d5df04aa503c86c49e4c9e8.pt",
+   "sha256": "0627c2a2bdf734138958cd243d32c9e15db30e2b6795385f852e4d54ddc57471",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "2"
+  },
+  {
+   "chunks": 42,
+   "key": "6d917b34efad1f5533dcc78e4515bf5c2453efaa06335ee535352b3de29ad0c8",
+   "path": "feature_cache/s1b_v1/dense/6d917b34efad1f5533dcc78e4515bf5c2453efaa06335ee535352b3de29ad0c8.pt",
+   "sha256": "3ee51b95f2980a24e3ed26f4d113bc56b7dee678ddb8c8b7af6d22a3a6b2f596",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "6"
+  },
+  {
+   "chunks": 43,
+   "key": "3029b8c64a786e43853e0721bd0f67c8e56730e375f7fe35723d4e496e154509",
+   "path": "feature_cache/s1b_v1/dense/3029b8c64a786e43853e0721bd0f67c8e56730e375f7fe35723d4e496e154509.pt",
+   "sha256": "d63917e12437a4506750cf1e2f4bb65c22d316790442a6808fcec51f217cfc54",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "7"
+  },
+  {
+   "chunks": 33,
+   "key": "df647a465bfe35392b3ebc161138fee457bc67738bdc664e0fe5b67c8a20a62d",
+   "path": "feature_cache/s1b_v1/dense/df647a465bfe35392b3ebc161138fee457bc67738bdc664e0fe5b67c8a20a62d.pt",
+   "sha256": "0d545c3068877cdedaaa6582e28c7c5df625e49d9e69528ab09625d9143c5d79",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "2"
+  },
+  {
+   "chunks": 32,
+   "key": "4c8b70384c128a21f22463339be4c6376340485d6b3bef7e7b859ca887dbd2b2",
+   "path": "feature_cache/s1b_v1/dense/4c8b70384c128a21f22463339be4c6376340485d6b3bef7e7b859ca887dbd2b2.pt",
+   "sha256": "6fa604c11871aed5b4bd5c972bbd09edc2440713e7d83a7a6d31dd4723f28102",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "0"
+  },
+  {
+   "chunks": 28,
+   "key": "f0f82560ff8197ed2c8511866d9c925d54d0dfd6a25aed02ce519cd15494a87d",
+   "path": "feature_cache/s1b_v1/dense/f0f82560ff8197ed2c8511866d9c925d54d0dfd6a25aed02ce519cd15494a87d.pt",
+   "sha256": "80813db844f741292d32aed121bf34693efa3dbd4c8c8477d4d0cf5a8fd23d37",
+   "split": "train",
+   "suite": "libero_spatial",
+   "task": "3"
+  }
+ ],
+ "plan": "2e7f32a7f6d70cec56251d2819aba6a4ee2f839a4b5d34adf4e2e051ff835a54",
+ "shard": 93,
+ "source": "ba8aafffa7d4bd741f21b1fca95ebf952b201f2b8440a8e140fab00dd82494b0",
+ "version": "s1b_v1"
+}

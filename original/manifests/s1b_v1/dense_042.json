@@ -1,0 +1,207 @@
+{
+ "chunks": 865,
+ "episodes": [
+  {
+   "chunks": 59,
+   "key": "79963e8bff11536113b9738df04f8cebe6c4c5124611a125cccb853a89081644",
+   "path": "feature_cache/s1b_v1/dense/79963e8bff11536113b9738df04f8cebe6c4c5124611a125cccb853a89081644.pt",
+   "sha256": "745924c02945a9a2ba692963b335128a72cb964186b60d519a08a1e76ca78ff0",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "9"
+  },
+  {
+   "chunks": 34,
+   "key": "6d1824584d59d0c7bf7428e103ea86dcda1115b16ecf6cc70b55a2da0d0349a9",
+   "path": "feature_cache/s1b_v1/dense/6d1824584d59d0c7bf7428e103ea86dcda1115b16ecf6cc70b55a2da0d0349a9.pt",
+   "sha256": "d9df6292f6fb2d02a8ea8c9e75e85e4ffda672e16b94326d3dae1f2594206049",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "6"
+  },
+  {
+   "chunks": 65,
+   "key": "656e12df9b68b6ac60a63fdb8ca4d5b608691ec1b7fdfb10c90300811a2c281e",
+   "path": "feature_cache/s1b_v1/dense/656e12df9b68b6ac60a63fdb8ca4d5b608691ec1b7fdfb10c90300811a2c281e.pt",
+   "sha256": "d3d9a0b97c9f5eec1c76286d6b1772d8797ba47e0c9835aea413b35ee798f758",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "9"
+  },
+  {
+   "chunks": 33,
+   "key": "6cd79a33a68c8e342c57dd0e4b0d9afca864d8ee6763b0dfc90edf9ab4fff043",
+   "path": "feature_cache/s1b_v1/dense/6cd79a33a68c8e342c57dd0e4b0d9afca864d8ee6763b0dfc90edf9ab4fff043.pt",
+   "sha256": "e144a78bae62626dc4080118fcf044f5ecb298dd0b3bcc1ab4f0d7c2ad8cade1",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "1"
+  },
+  {
+   "chunks": 31,
+   "key": "daa18ad1bd4de9f9036ef0818ab3016335bcfe9d395b22edfa39dcdf31137300",
+   "path": "feature_cache/s1b_v1/dense/daa18ad1bd4de9f9036ef0818ab3016335bcfe9d395b22edfa39dcdf31137300.pt",
+   "sha256": "c404417bd05365f51009f66655909a80a9861dd161f5e2ada22547dde167b016",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "1"
+  },
+  {
+   "chunks": 32,
+   "key": "6360d07be15743405851cd2a41dc24eff3259a5fc8679ee383e4020314ae565a",
+   "path": "feature_cache/s1b_v1/dense/6360d07be15743405851cd2a41dc24eff3259a5fc8679ee383e4020314ae565a.pt",
+   "sha256": "a1b8c15a04d6ed70a1467b866cf0ecd092083d058e47cbf708906e3ee001c403",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "2"
+  },
+  {
+   "chunks": 44,
+   "key": "988f65f6ace1cc5952674faa89fc17b07c746b7f5d8fe52ce5396c641f16939e",
+   "path": "feature_cache/s1b_v1/dense/988f65f6ace1cc5952674faa89fc17b07c746b7f5d8fe52ce5396c641f16939e.pt",
+   "sha256": "2ed9f4f804af01df7ca3988fcf5c1f045b7cb4c92d6c3bad412054e07c8da9c9",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "0"
+  },
+  {
+   "chunks": 61,
+   "key": "c01ca5893056489b82945bd9ceb082216027b29de2527d81408f0494290b4676",
+   "path": "feature_cache/s1b_v1/dense/c01ca5893056489b82945bd9ceb082216027b29de2527d81408f0494290b4676.pt",
+   "sha256": "14d1876f3b86c005a94d3f177a522acd3925caaf68e8538c747bb16c75e28d38",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "3"
+  },
+  {
+   "chunks": 33,
+   "key": "fd7faacaa0f9e9c263a35940cc8cef534e5e81cf21aa127f8f3f5a1a424dc56a",
+   "path": "feature_cache/s1b_v1/dense/fd7faacaa0f9e9c263a35940cc8cef534e5e81cf21aa127f8f3f5a1a424dc56a.pt",
+   "sha256": "a0a7ddb1cada6843865362c7c43f5be18228bcc995046b6690db0c57ac36a8b3",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "8"
+  },
+  {
+   "chunks": 31,
+   "key": "526c47540c780916d2f91a90db5440e2a9e9142d3c4ecacfcd1ac8b43726a37c",
+   "path": "feature_cache/s1b_v1/dense/526c47540c780916d2f91a90db5440e2a9e9142d3c4ecacfcd1ac8b43726a37c.pt",
+   "sha256": "8d1358c2c52226d52f6b34f3cefd11e52b65e12efed2b2c3e15cb4bb334188ec",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "1"
+  },
+  {
+   "chunks": 25,
+   "key": "43c9f3de08eb9b89cc5db84fdb709e44d7f1df74401a4a6533faafa7a1eb9d20",
+   "path": "feature_cache/s1b_v1/dense/43c9f3de08eb9b89cc5db84fdb709e44d7f1df74401a4a6533faafa7a1eb9d20.pt",
+   "sha256": "191be361b7fd5ce021ca5eceef03a5eafa7d1249a9cee469708475cae794028e",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "8"
+  },
+  {
+   "chunks": 47,
+   "key": "3a580458052a95dd64c6b14a2584264efe78a2ec9566c72b1bddc8423e11dde6",
+   "path": "feature_cache/s1b_v1/dense/3a580458052a95dd64c6b14a2584264efe78a2ec9566c72b1bddc8423e11dde6.pt",
+   "sha256": "f77178e0a0f7a3416605664d4453ecdc80306f3c1ad4eb32fc76dcdcc232a738",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "5"
+  },
+  {
+   "chunks": 41,
+   "key": "4e38ceda78a46ff7450f0bfecbd4f39e0942872147678a722c10fe4705e99507",
+   "path": "feature_cache/s1b_v1/dense/4e38ceda78a46ff7450f0bfecbd4f39e0942872147678a722c10fe4705e99507.pt",
+   "sha256": "820f97ab9fe068d8ca1d9b35cf92daac65acb74d8dd31c96213e9fbbaee5c8c3",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "2"
+  },
+  {
+   "chunks": 31,
+   "key": "cdabafd519cf6cddf724f05e4ea46ff6d34e1e64fb60617002cfd86aa511141d",
+   "path": "feature_cache/s1b_v1/dense/cdabafd519cf6cddf724f05e4ea46ff6d34e1e64fb60617002cfd86aa511141d.pt",
+   "sha256": "7134bb166452cba706ed9fc9a4fdeadbf2fd6291cb5b53dbb8b50407c0504c5f",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "4"
+  },
+  {
+   "chunks": 48,
+   "key": "9c71a05f2e4d2873e908908f88127512cfa2dbd846859338f8a66fde46d191ca",
+   "path": "feature_cache/s1b_v1/dense/9c71a05f2e4d2873e908908f88127512cfa2dbd846859338f8a66fde46d191ca.pt",
+   "sha256": "4fb09193c9d96be68ce2603e719abb98690059995b1d1a810327e0f6dea6156d",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "5"
+  },
+  {
+   "chunks": 33,
+   "key": "f83467c294381d17ad759a3b400b7a3bc4113ecc05ed55cb05d1bfd42f89b470",
+   "path": "feature_cache/s1b_v1/dense/f83467c294381d17ad759a3b400b7a3bc4113ecc05ed55cb05d1bfd42f89b470.pt",
+   "sha256": "a386ca01f203ffcc3de20f1796d73de09c183667d5863b61ef06eaae7f8f7e3b",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "4"
+  },
+  {
+   "chunks": 28,
+   "key": "53b8ac3d83e122b3d7a9c06ea49c3858c9ad76d20babb11e18b21ba2f005e3fb",
+   "path": "feature_cache/s1b_v1/dense/53b8ac3d83e122b3d7a9c06ea49c3858c9ad76d20babb11e18b21ba2f005e3fb.pt",
+   "sha256": "3ee82a98282bdc1f06f29b5fdf9c9d1e7684fa64e89ae904fed11ba53c3ffacf",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "7"
+  },
+  {
+   "chunks": 29,
+   "key": "8738f2b40651c033700929ada86d6fac07b91d5ea1cc4d4f84c68c083531df4b",
+   "path": "feature_cache/s1b_v1/dense/8738f2b40651c033700929ada86d6fac07b91d5ea1cc4d4f84c68c083531df4b.pt",
+   "sha256": "2940169901c9bf8e9a36eb5c92f04f5b55cd8d9a611f88701bc031e91f3c7734",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "6"
+  },
+  {
+   "chunks": 25,
+   "key": "97bfaf07713354d5fc40624482fb5f193a816ad062828769eb4bd75860d59286",
+   "path": "feature_cache/s1b_v1/dense/97bfaf07713354d5fc40624482fb5f193a816ad062828769eb4bd75860d59286.pt",
+   "sha256": "a0c0a38a27ab8449e84f9e96749b657498fa248e54911d1c2f8509d1c2b74c17",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "8"
+  },
+  {
+   "chunks": 28,
+   "key": "77b55be18b3abd62746ef8e48d721126147479c9d47b34af61d7178e1915efc1",
+   "path": "feature_cache/s1b_v1/dense/77b55be18b3abd62746ef8e48d721126147479c9d47b34af61d7178e1915efc1.pt",
+   "sha256": "5ac7be2a85ec92bad08e3729abf869954fcde0468717253bbe4a8447a8739004",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "8"
+  },
+  {
+   "chunks": 35,
+   "key": "4ddb2b9fb7644caa2ea653ffa23b2ba8a8a31cbc65d5e23e435a3b3dad9f9b1d",
+   "path": "feature_cache/s1b_v1/dense/4ddb2b9fb7644caa2ea653ffa23b2ba8a8a31cbc65d5e23e435a3b3dad9f9b1d.pt",
+   "sha256": "88904b7955b7bc24d692bae9cb6065c64904109c1353272f924c4be4630a5ba7",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "1"
+  },
+  {
+   "chunks": 72,
+   "key": "31d3da52dacc517c363a39d912286a5f4f66a60018acb77e98a24d588ee323c0",
+   "path": "feature_cache/s1b_v1/dense/31d3da52dacc517c363a39d912286a5f4f66a60018acb77e98a24d588ee323c0.pt",
+   "sha256": "47310c423f78ab11c29586ce993e5b1980282d66a942c298e9d8fc12bf32cddb",
+   "split": "train",
+   "suite": "libero_goal",
+   "task": "5"
+  }
+ ],
+ "plan": "2e7f32a7f6d70cec56251d2819aba6a4ee2f839a4b5d34adf4e2e051ff835a54",
+ "shard": 42,
+ "source": "ae12850fa7a6da575c05a964633154adb02bd3e51e9cd2c0bcee587ada0b3c84",
+ "version": "s1b_v1"
+}

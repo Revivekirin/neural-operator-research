@@ -1,0 +1,59 @@
+{
+ "chunks": 135,
+ "episodes": [
+  {
+   "bytes": "14708779",
+   "chunks": "32",
+   "key": "3748cc4072dd380297906e174ccdd95d2ba0e9abb2adc10d56a6d24879e107cb",
+   "oft": "feature_cache/s1b_v1/3748cc4072dd380297906e174ccdd95d2ba0e9abb2adc10d56a6d24879e107cb.pt",
+   "oft_sha": "3a7311ef97ea8d13f7615861cc4e34a6436b9e2fd1c54ea16c97412bdff88d90",
+   "path": "feature_cache/expert/train/3748cc4072dd380297906e174ccdd95d2ba0e9abb2adc10d56a6d24879e107cb.pt",
+   "sha256": "6694eba882b825a4ce6bc0027a015910aa50712c78e5cc93e85c06b576c1b375",
+   "split": "train",
+   "steps": "255",
+   "suite": "libero_10",
+   "task": "0"
+  },
+  {
+   "bytes": "15627883",
+   "chunks": "34",
+   "key": "4380715205e0c8d0e8cb06554743d71af5fbd12c7e81cfdf535cd9b8cdca32d4",
+   "oft": "feature_cache/s1b_v1/4380715205e0c8d0e8cb06554743d71af5fbd12c7e81cfdf535cd9b8cdca32d4.pt",
+   "oft_sha": "41b9f04077de1b05d06a90f54617351c5e52547f600fc74016bc90841554b70a",
+   "path": "feature_cache/expert/train/4380715205e0c8d0e8cb06554743d71af5fbd12c7e81cfdf535cd9b8cdca32d4.pt",
+   "sha256": "523e16b55bccf60bacd1d8463e3c089dc6351516a54c30273c10c07d49b73274",
+   "split": "train",
+   "steps": "271",
+   "suite": "libero_10",
+   "task": "1"
+  },
+  {
+   "bytes": "17925419",
+   "chunks": "39",
+   "key": "3ecca8268f3049e3fa564137e45b7bca39619a04966b1cdb1cf8bc4f110b7b95",
+   "oft": "feature_cache/s1b_v1/3ecca8268f3049e3fa564137e45b7bca39619a04966b1cdb1cf8bc4f110b7b95.pt",
+   "oft_sha": "81bd25be9f0a9697b10f1a5e0b2a603895f195117af5304cf9b0549d44705715",
+   "path": "feature_cache/expert/train/3ecca8268f3049e3fa564137e45b7bca39619a04966b1cdb1cf8bc4f110b7b95.pt",
+   "sha256": "7d8fc62d4263c3977bb940f9cbfe3c0a7b498197b841da96f2a5812b58df6613",
+   "split": "train",
+   "steps": "312",
+   "suite": "libero_10",
+   "task": "2"
+  },
+  {
+   "bytes": "13789867",
+   "chunks": "30",
+   "key": "336da780db96171c5e64127ca7997919e5436e5fa5129cc35bf37ffefae3df76",
+   "oft": "feature_cache/s1b_v1/336da780db96171c5e64127ca7997919e5436e5fa5129cc35bf37ffefae3df76.pt",
+   "oft_sha": "ddbbf90ae228cd7b45eff6e6ba48fb17c3926b60608e89d1211a77ebfdc9c5dc",
+   "path": "feature_cache/expert/train/336da780db96171c5e64127ca7997919e5436e5fa5129cc35bf37ffefae3df76.pt",
+   "sha256": "0c47d83fbfaaa50a9f2e58281e6c8583b9735ce9dfe31e99c5ba63149c8fd1e6",
+   "split": "train",
+   "steps": "240",
+   "suite": "libero_10",
+   "task": "3"
+  }
+ ],
+ "source": "ba8f15d5a72834f58b966d3c4c746352629d1d915a676e3045fff2c6e46e5c59",
+ "version": "s1b_v1"
+}

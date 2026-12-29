@@ -1,0 +1,13 @@
+# Stage 7-A consolidation · 29 December 2026 UTC
+
+Server staging root is /home/jhkim/guest/stage7a, a sibling of ManiSkill. Read research_index/MASTER_INDEX.md and candidate/RESEARCH_MAP.md for tracks A–D, models, control experiments and historical boundaries. candidate/EXTERNAL_DEPENDENCIES.md lists every revision and proposed placement. backup/dependency_manifest.json supplies the module graph, statuses and upstream locations. backup/environment_manifest.json and candidate/environments record the execution context. Complete launch recipes are in original/run and original/scripts within the candidate. Raw evidence, historical projects, rejected hypotheses, checkpoints, intermediate epochs and published release archives are in the packs.
+
+## Capture decisions
+
+The rolling source scan began around 10:12 UTC. The live-stage cutoff uses a writer census and 45-second guard. The archive contains the 12,565-trial release plus time-bounded checked episode records. For Stage 6-C, 14,815 of the possible 35,900 model-case combinations were verified at capture, including all 7 primary heads on 400 nominal and 1,395 OOD cases each. Additional controls and seeds were subject to availability. The 21,085 remaining combinations are outside this capture. The 3,464 failures and 66,928 matched model pairs refer to the partial set. See partial_episodes.csv, partial_rates.csv, partial_paired.csv, partial_failures.csv and completeness.json in backup. The original release is kept for its earlier tables and provenance. Do not pool repeated trials or count archive members twice.
+
+24 Stage 6-C evaluation processes were still present at the last audit. Four H200s were allocated on the host, each showing about 99,143–99,145 MiB used at the first query. No scheduler expiry or per-user quota was established. No distinct Stage 4-6-D worker or completed output was identified. Its status remains unknown. Run scripts/incremental.sh on the server after writers exit. The guard rejected execution during the active evaluation. A real post-termination increment remains untested.
+
+## Delivery boundary
+
+The candidate keeps current imports under original with source hashes and a migration plan. The smoke suite tested restored sources, independent of the active project layout. No new Git repository, push, GPU run, package change, source edit or cleanup was performed in the original workspaces. Both Git bundles passed git bundle verify. See stage7a_reproducibility.md for replay results and stage7a_storage_audit.md for scope. The snapshot is read-only by ordinary file permissions and SHA-256 verified. This is owner-reversible protection on the same storage, with no independent off-server copy confirmed. Follow backup/LOCAL_TRANSFER.md and backup/LOCAL_RESTORE.md.

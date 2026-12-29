@@ -1,0 +1,3 @@
+# Evidence boundaries
+
+Stage 6-C was active during capture. Only hashed episodes with completed checks contribute to partial tables. Stage 4-6-D was not identifiable under the expected names. No final result is inferred. Old pending tables are observations at their original capture time. Reused panels and repeated seeds do not establish independent replication. Confirmation sources 46 and 47 are now seen. The 4-6-B optimizer state was unavailable. No full training, renderer, GPU policy, macOS or external restore was repeated. A Transformers testing helper was withheld by credential filtering. LIBERO-PLUS licensing needs review before redistribution. See the sibling reports and dependency manifest for further gaps.

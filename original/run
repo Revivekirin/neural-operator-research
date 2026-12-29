@@ -1,0 +1,17 @@
+#!/bin/bash
+ulimit -c 0
+export PYTHONFAULTHANDLER=1
+set -eu
+cd "$(dirname "$0")"
+export AO_ROOT=$PWD BANK=$PWD/experiments/smoke
+cd ../libero_operator_analysis
+r=$PWD/.runtime
+t=$PWD/../track_b/.runtime
+export BANK=${BANK:-experiments/cpu} BENCH=${BENCH:-base} PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false USE_TF=0
+export MUJOCO_GL=osmesa PYOPENGL_PLATFORM=osmesa LP_NUM_THREADS=4 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+export CUDA_VISIBLE_DEVICES=${GPU:-0} MUJOCO_EGL_DEVICE_ID=${GPU:-0} LIBERO_CONFIG_PATH="$r/config_$BENCH"
+export TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1 NUMBA_CACHE_DIR="$AO_ROOT/experiments/numba" TF_CPP_MIN_LOG_LEVEL=2
+export PYTHONPATH="$PWD:$LIBERO_CONFIG_PATH:$r/$BENCH:$r/overlay:$t/transformers/src:$t/venv/lib/python3.11/site-packages:$r/deps:$t/oft"
+script=$1
+shift
+exec ../../../RLinf/.venv/bin/python -Bu "$AO_ROOT/scripts/$script" "$@"

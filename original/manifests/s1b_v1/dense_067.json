@@ -1,0 +1,108 @@
+{
+ "chunks": 516,
+ "episodes": [
+  {
+   "chunks": 44,
+   "key": "9b385e9666dd868a4e448d2d428ebec9ad8f990c5e3a455af25a38f747307c26",
+   "path": "feature_cache/s1b_v1/dense/9b385e9666dd868a4e448d2d428ebec9ad8f990c5e3a455af25a38f747307c26.pt",
+   "sha256": "c5cd95db8bb1786b0161f14c60601f4bcd21b2b3c82dfec90762f12524e65ac6",
+   "split": "train",
+   "suite": "libero_object",
+   "task": "3"
+  },
+  {
+   "chunks": 47,
+   "key": "b713c6659d30f4dadacfc34a359b40efbcacbe07a3f227c00f418f840059a80e",
+   "path": "feature_cache/s1b_v1/dense/b713c6659d30f4dadacfc34a359b40efbcacbe07a3f227c00f418f840059a80e.pt",
+   "sha256": "c4cc9fd482ef9187b08ff93ebb6626408580a62c56da58f59b673bf94ff6d459",
+   "split": "train",
+   "suite": "libero_object",
+   "task": "7"
+  },
+  {
+   "chunks": 39,
+   "key": "9cb5cdd0fa122a0d6cb5558e31b9a6a2c18926379568adfe8999383df7923a80",
+   "path": "feature_cache/s1b_v1/dense/9cb5cdd0fa122a0d6cb5558e31b9a6a2c18926379568adfe8999383df7923a80.pt",
+   "sha256": "5e94c59c9f8101e1513f6590ee3866bf8af48e0bc145e2ac3e8d3442dcb6bcbc",
+   "split": "train",
+   "suite": "libero_object",
+   "task": "1"
+  },
+  {
+   "chunks": 47,
+   "key": "9a4a64a58c9f92bfa420136f32701722de8ed4dbdf09a0e2fd897d8be4e65267",
+   "path": "feature_cache/s1b_v1/dense/9a4a64a58c9f92bfa420136f32701722de8ed4dbdf09a0e2fd897d8be4e65267.pt",
+   "sha256": "3a7a8b4c28dd13c860bc1797394854f1760915f00f2cd1ac8d05949ddd80c6de",
+   "split": "train",
+   "suite": "libero_object",
+   "task": "7"
+  },
+  {
+   "chunks": 54,
+   "key": "d62c2d38339c97f19391840055bc7fd09a23589354c6b80211c96659f4925ef3",
+   "path": "feature_cache/s1b_v1/dense/d62c2d38339c97f19391840055bc7fd09a23589354c6b80211c96659f4925ef3.pt",
+   "sha256": "1ffa9577f7ac5e43ac8ce280953aa43631144d0fd060e520765a00b9a87bc8d2",
+   "split": "train",
+   "suite": "libero_object",
+   "task": "8"
+  },
+  {
+   "chunks": 43,
+   "key": "a823326f8889923ee6d946407b775537fedbe5d6169a9a09be3ab20101539ea5",
+   "path": "feature_cache/s1b_v1/dense/a823326f8889923ee6d946407b775537fedbe5d6169a9a09be3ab20101539ea5.pt",
+   "sha256": "da7ae454b23b078bccbbcb9aaa75fcae3ba8286024fc76f7e2e66719a291eef1",
+   "split": "train",
+   "suite": "libero_object",
+   "task": "7"
+  },
+  {
+   "chunks": 45,
+   "key": "945945cd3048ae441ebab716eba0fb82cb4d36288a870382aae41fee9a755b99",
+   "path": "feature_cache/s1b_v1/dense/945945cd3048ae441ebab716eba0fb82cb4d36288a870382aae41fee9a755b99.pt",
+   "sha256": "46bd050f39b28e10b666d02ed72a6e0b891c80ccd6369acb1f76b35299fef6fb",
+   "split": "train",
+   "suite": "libero_object",
+   "task": "9"
+  },
+  {
+   "chunks": 51,
+   "key": "815515331de5969e9a5c83b1339c80972fd20e32f95e8c564ad48fa0c5ff4527",
+   "path": "feature_cache/s1b_v1/dense/815515331de5969e9a5c83b1339c80972fd20e32f95e8c564ad48fa0c5ff4527.pt",
+   "sha256": "e1d8bbecd201b30a022dff0df7e7ea4047964d71fc0b7b65a2d9bf49277ba924",
+   "split": "train",
+   "suite": "libero_object",
+   "task": "8"
+  },
+  {
+   "chunks": 52,
+   "key": "e5352b94b287cf909a85b72a79ddb599bf9aa0e7ba5913cc5c4579215e4be179",
+   "path": "feature_cache/s1b_v1/dense/e5352b94b287cf909a85b72a79ddb599bf9aa0e7ba5913cc5c4579215e4be179.pt",
+   "sha256": "b4dde7114e5db470777ae6a0c50cfbbc0fb22c5f4df282ed94837368e4d37505",
+   "split": "train",
+   "suite": "libero_object",
+   "task": "5"
+  },
+  {
+   "chunks": 50,
+   "key": "ab768e7aaef7f4d57e12a376aba9d1d32bf8c5d73ed0be519d5cf1ff6af64d67",
+   "path": "feature_cache/s1b_v1/dense/ab768e7aaef7f4d57e12a376aba9d1d32bf8c5d73ed0be519d5cf1ff6af64d67.pt",
+   "sha256": "240d7840f5ae23979942ca4a765f12f25925e01d68f0707ca0d05cc6d882ef27",
+   "split": "train",
+   "suite": "libero_object",
+   "task": "6"
+  },
+  {
+   "chunks": 44,
+   "key": "fac39fe230cca12ad04b9df9008f5994fc4f0efe053da3dd33567942947d934c",
+   "path": "feature_cache/s1b_v1/dense/fac39fe230cca12ad04b9df9008f5994fc4f0efe053da3dd33567942947d934c.pt",
+   "sha256": "4843958b560d7e6647ff47e1e1b28b7e7ee246b26cd43821eca79415827f8bbf",
+   "split": "train",
+   "suite": "libero_object",
+   "task": "3"
+  }
+ ],
+ "plan": "2e7f32a7f6d70cec56251d2819aba6a4ee2f839a4b5d34adf4e2e051ff835a54",
+ "shard": 67,
+ "source": "22e6414c2fa1d9d80caf71055041155fd5aafce983813c7f958ee93e9772c972",
+ "version": "s1b_v1"
+}
