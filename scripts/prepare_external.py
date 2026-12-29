@@ -60,7 +60,10 @@ def materialize(s, bench, mode):
     ]
     for k in selected:
         print(k, repos[k]["commit"], flush=True)
-    s.extract((p for prefix in prefixes for p in s.paths(prefix)), root)
+    s.extract(
+        (p for prefix in prefixes for p in s.paths(prefix) if not p.endswith(".pth")),
+        root,
+    )
     values = json.load(s.read(config + "config.yaml", ""))
     for k, v in values.items():
         _, marker, rel = v.partition("/.runtime/" + bench + "/")

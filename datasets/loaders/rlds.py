@@ -1,15 +1,15 @@
-"""Optional TFRecord decoder ported from expert_io. Use the raw-data extra."""
+"""Optional TFRecord decoder ported from expert_io. Requires TensorFlow."""
 
 from pathlib import Path
 import hashlib
 import numpy as np
-from nor.common.data import PROJECT, VLA
+from nor.common.data import PROJECT, VLA, under
 import json
 
 
 def first_episode(store):
     shard = next(store.paths(PROJECT + "datasets/rlds/"))
-    dest = store.work / "rlds"
+    dest = under(store.work, "rlds")
     store.extract([shard], dest)
     episode = next(episodes(dest / shard))
     stats = json.load(

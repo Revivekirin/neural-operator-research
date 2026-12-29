@@ -27,3 +27,15 @@ termcolor==3.4.0
 tqdm==4.70.2
 trimesh==5.2.6
 wandb==0.25.0
+absl-py==2.5.1
+dill==0.3.8
+future==1.0.0
+glfw==2.11.1
+h5py==3.16.0
+lxml==6.2.1
+packaging==26.4
+regex==2026.12.31
+requests==2.34.2
+simplejson==4.3.0
+six==1.17.0
+transforms3d==0.4.2

@@ -16,3 +16,34 @@ The project run wrapper sets AO_ROOT, changes into libero_operator_analysis, sel
 |ManiSkill/vla_adaptive_control/track_b/.runtime/transformers|bc339d9ad707454c0c115970db43c260067c61ab|main|none observed|
 |ManiSkill/vla_adaptive_control/libero_operator_analysis/.runtime/base|8f1084e3132a39270c3a13ebe37270a43ece2a01|master|none observed|
 |ManiSkill/vla_adaptive_control/libero_operator_analysis/.runtime/plus|4976dc30028e805ff8094b55501d532c48fec182|main|none observed|
+
+## Prepare a Linux evaluation host
+
+Use Linux x86-64, Python 3.11, a CUDA 13 capable driver, a dedicated BF16 GPU, OSMesa and case-sensitive storage. The CUDA installation and live rollouts are pending validation. Install the recorded direct dependencies from environments/linux-cuda.txt plus torch 2.11.0+cu130 and torchvision 0.26.0+cu130 via the setup script. Availability of every historical wheel is unconfirmed. Preserve failed pins for review.
+
+```bash
+bash scripts/setup.sh linux-cuda "$HOME/.venvs/nor-gpu"
+source "$HOME/.venvs/nor-gpu/bin/activate"
+export NOR_CONFIG="$HOME/nor-direct.yaml"
+python scripts/prepare_external.py --bench base
+python scripts/run_libero.py --bench base --prepare-only
+python scripts/restore_weights.py
+```
+
+The last command prints the OFT recovery plan. Only for live evaluation, download the omitted files and select an assigned GPU. The example uses device 0 on an idle host.
+
+```bash
+python scripts/restore_weights.py --download
+python scripts/restore_weights.py --check-only
+CUDA_VISIBLE_DEVICES=0 python scripts/run_libero.py --bench base --limit 1
+python scripts/prepare_external.py --bench plus
+CUDA_VISIBLE_DEVICES=0 python scripts/run_libero.py --bench plus --limit 1
+```
+
+One scene runs the seven primary heads including OFT. Choose base for nominal and plus for OOD. Each invocation creates an isolated tree containing copies of the frozen scripts, models, adapters, restored manifests with digest sidecars and six learned heads. The launcher checks hub hashes before invoking the original evaluator. This trusted compatibility process inherits the historical pickle-loading behavior for simulator state. Never use arbitrary checkpoints. It uses filesystem locks, CPU rendering and the assigned GPU. It does not resume server experiments.
+
+The default offline preparation verifies backup/dependency_manifest.json and materializes retained working files for the selected benchmark, OFT, its Transformers source, policy adapter, hub metadata and overlays. The config and links are rebased into the workspace. The Python search order follows original/run with the policy directory, config shim, benchmark, overlay, fork, retained site packages and deps, then OFT. The layers include timm 0.9.10, tokenizers 0.19.1, PEFT 0.11.1, sentencepiece 0.1.99 and TensorFlow CPU 2.18.1. Host .pth files are excluded. These native overlays target Linux CPython 3.11. Snapshot files preserve the exact deployed overlay behavior. The PLUS assets are already retained.
+
+For a separate upstream comparison, `python scripts/prepare_external.py --mode clone --bench base` fetches the three selected commits by hash into a fresh workspace/clone. Use a separate workspace for a second clone set. For historical inspection, `python scripts/prepare_external.py --mode history` checks out the two bundles into workspace/history and checks and applies the retained ManiSkill patch. These optional trees are outside the runtime import path.
+
+The downloader verifies backup/redownload_manifest.json, enforces revision-specific URLs and checks file lengths and SHA-256 before publishing. The default group is moojink/openvla-7b-oft-finetuned-libero-spatial-object-goal-10 at 638918f3d1c2e43a39a8a20772bdb8b91835e4b7. Optional groups `--group rlinf` and `--group zip` recover only excluded files for historical weights and the PLUS distribution archive. Retained metadata comes from the backup. No download runs during installation, preparation or cached experiments.

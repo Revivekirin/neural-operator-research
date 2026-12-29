@@ -1,13 +1,90 @@
-# Reconstruct in separate environments
+# Reproduce from a clean checkout
 
-Start with backup/LOCAL_RESTORE.md in the snapshot. Use Python 3.11 and case-sensitive storage. The freeze, pip inspect JSON, Conda YAML and explicit lists in environments describe the observed host. The main venv is independent of the rlinf Conda prefix. Its interpreter resolves through /home/hoon/.local/share/uv. Create a fresh interpreter and venv on the new machine. Conda file URLs and Linux wheels are host-specific. The main environment is a venv and has no Conda export. Use inspect metadata for editable/direct URL provenance.
+Until review, clone from the local repository on the machine holding the branch. A remote clone will need the branch to be published first. Use a new destination, Python 3.11 and case-sensitive storage for external assets.
 
-|Purpose|Reconstruction|
-|---|---|
-|Analysis and visualization|On a Mac, create a separate venv with python3.11 -m venv analysis. Install NumPy 1.26.4, compatible SciPy, pandas and matplotlib from macOS wheels. The CSV and JSON checks need only Python.|
-|Operator training|Start with CPU PyTorch, NumPy and SciPy. Use smoke.py to check arithmetic on Linux. macOS and MPS are unverified. CUDA allocation, fused optimizers, BF16 autocast and synchronization in s2_train require a future device adapter. Preserve masks and compare projection matrices before porting.|
-|Physical simulation|Use Linux, main.freeze.txt and pinned packages from EXTERNAL_DEPENDENCIES.md. Use the restored config namespace before installed LIBERO. Set MUJOCO_GL and PYOPENGL_PLATFORM to osmesa. Use ldconfig entries in environment_manifest.json for OSMesa, GL, EGL and Vulkan. Prior EGL frames were invalid.|
-|VLA inference|Linux Python 3.11.14, Torch 2.11.0+cu130, CUDA 13, four observed H200s. Rebuild the extra site directories using overlay and libero metadata if necessary. Use the exact run wrapper and launchers in a writable restored copy with trusted weights. Do not use the old server paths in config.yaml.|
-|Historical|Use neural_operator_archive/REPRODUCTION.md. The documented maniskill310 Python 3.10.22, ManiSkill 3.0.1, SAPIEN 3.0.3 environment is unavailable here. The main venv contains SAPIEN 3.0.1. The earlier RLinf environment is separately recorded.|
+```bash
+git clone --no-local --branch portable-runtime /home/jhkim/guest/neural-operator-research nor-clean
+cd nor-clean
+export PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+unset PYTHONPATH
+bash scripts/setup.sh linux-cpu "$HOME/.venvs/nor-clean"
+source "$HOME/.venvs/nor-clean/bin/activate"
+export NOR_CONFIG="$HOME/nor-direct.yaml"
+BACKUP=/home/jhkim/guest/stage7b_portable
+python scripts/link_backup.py "$BACKUP" --workspace "$HOME/nor-runs"
+python scripts/verify_data.py
+python scripts/audit.py
+```
 
-LAUNCHERS.csv lists executable lines with file and line numbers. Read complete launch scripts for working directory, loops and variables. They are preserved recipes. Past interactive shell history and exact invocations absent from experiment records cannot be reconstructed. Use the snapshot smoke suite to avoid relaunching experiments.
+Set `PYTHON311` to an absolute interpreter path if necessary. The installer creates a new venv and installs a wheel. Repeat in a new environment after changing package code. Configuration is overwritten only at the selected YAML path. Choose a private, dedicated workspace. Use the direct configuration for raw inputs and external setup.
+
+## Commands and inputs
+
+A uses NumPy and PyYAML. T adds PyTorch. Linux CPU and Mac training profiles include both. Run commands from the checkout with the selected environment active. Use CPU for reference results. CUDA and MPS execution remain unverified.
+
+|Command|Profile|Inputs and scope|
+|---|---|---|
+|`nor inspect`|A|Inventory, execution arrays, two state samples, geometry XML, nominal and OOD samples|
+|`nor action --head pod_B_42`|T|Stage 2b best state, validation features and corresponding epoch snapshot. Saves actions.npy|
+|`nor action-train --model step --steps 2`|T|Expert training chunks and masks. Writes action.pt|
+|`nor pod`|T|Training and validation targets, POD checkpoint, oracle table. CPU eigensolve and SVD|
+|`nor qr`, `nor adaptive`, `nor warp`, `nor integrated`|T|Stage 4 checkpoints, validation episode and saved prediction or factor snapshots|
+|`nor forward-train --model causal --steps 120`|T|Stage 45 v1 data and splits. Saves selected state and scales|
+|`nor linear`, `nor arx`|A|Stage 45 coefficients, all v1 rows and saved predictions|
+|`nor kernel`|T|Stage 46b causal integral state and first eight development trajectories through 40 samples|
+|`nor physics --model mech+mlp`|T|Stage 46b scales, 46c confirmation coefficients, states, predictions and tables|
+|`nor physics --model mech+causal`|T|Same inputs. Also accepts osc+causal, mech+velocity, mech+accel and mech+force|
+|`nor consistency`|T|Both mechanical state residuals, trapezoidal joint defects and TCP errors|
+|`nor stage6`|A|Stage 6 manifest, trace metadata, episode index and task table|
+|`nor parity`|T|Combined numerical checks including expert normalization and teacher alignment|
+|`nor rlds`|A plus Linux TensorFlow CPU|First TFRecord and hub statistics. Install with `python -m pip install tensorflow-cpu==2.18.1` in a dedicated Linux CPU environment|
+|`python scripts/run_libero.py --bench base --limit 1`|Linux CUDA|Prepared assets, overlays, primary heads and recovered OFT. Follow [GPU setup](EXTERNAL_DEPENDENCIES.md) first|
+
+Training commands exercise the implementation with a bounded update count. Action training uses one episode per AdamW update, masked L1, learning rate 0.0015 and a deterministic manifest prefix. It omits historical sweeps, scheduling and distillation. The v1 fit uses 96 training rows, rank four, full batches and AdamW at 0.003. It selects on epoch one and every fifth epoch. Two steps test the optimizer. Historical training convergence and timing have not been reproduced.
+
+## Independent regression restore
+
+This optional test materializes about 17.50 GB of selected input data. Normal runs read ranges directly. Start with the direct configuration above.
+
+```bash
+python scripts/restore_replay.py "$HOME/nor-fixture"
+export NOR_CONFIG="$HOME/nor-strict.yaml"
+python scripts/link_backup.py "$BACKUP" --restored "$HOME/nor-fixture" --workspace "$HOME/nor-strict-runs"
+NOR_INTEGRATION=1 python -m unittest discover -s tests -v
+export NOR_CONFIG="$HOME/nor-direct.yaml"
+```
+
+Strict mode reads the pinned inventory for metadata and requires every payload to exist in the restore. It has no pack fallback. The fixture excludes raw RLDS shards, external source and most meshes. Run unit tests alone with `python -m unittest discover -s tests -v`.
+
+## Mac validation pending
+
+After the transfer finishes, use the local checkout containing this branch. Run in Bash with native Python 3.11. The training profile targets Apple silicon. The following sequence stops on a checksum failure.
+
+```bash
+set -e
+parent="$HOME/Research/NeuralOperatorResearch"
+backup="$parent/stage7b_portable"
+(cd "$backup" && shasum -a 256 -c backup/SHA256SUMS)
+export NOR_CONFIG="$parent/mac.yaml" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+bash scripts/setup.sh macos-analysis "$parent/analysis"
+"$parent/analysis/bin/python" scripts/link_backup.py "$backup" --workspace "$parent/runs"
+"$parent/analysis/bin/nor" inspect
+"$parent/analysis/bin/nor" arx
+bash scripts/setup.sh macos-training "$parent/training"
+source "$parent/training/bin/activate"
+nor action --device cpu
+nor pod --device cpu
+nor physics --model mech+mlp --device cpu
+nor physics --model mech+causal --device cpu
+NOR_INTEGRATION=1 python -m unittest discover -s tests -v
+```
+
+Test MPS separately. Keep fallback disabled and record failures and output differences against the CPU run. QR requires double precision and stays on CPU.
+
+```bash
+export PYTORCH_ENABLE_MPS_FALLBACK=0
+nor action --device mps
+nor action-train --device mps --steps 2
+nor forward-train --device mps --steps 2
+nor physics --device mps --model mech+causal
+```

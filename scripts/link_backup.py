@@ -22,6 +22,11 @@ settings = {
 require(
     not config.is_relative_to(settings["backup"]), "Keep configuration outside backup"
 )
+if settings.get("restored"):
+    require(
+        not config.is_relative_to(settings["restored"]),
+        "Keep configuration outside restored data",
+    )
 settings.update(device=a.device, seed=42)
 with tempfile.TemporaryDirectory() as d:
     f = Path(d) / "settings.yaml"

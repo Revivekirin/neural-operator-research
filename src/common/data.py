@@ -57,8 +57,8 @@ class Store:
             raise FileNotFoundError(f"Missing Stage 7-B inventory: {inventory}")
         self.work.mkdir(parents=True, exist_ok=True)
         index = under(self.work, INVENTORY + ".sqlite")
+        require(sha(inventory) == INVENTORY, "Stage 7-B inventory hash mismatch")
         if not index.is_file():
-            require(sha(inventory) == INVENTORY, "Stage 7-B inventory hash mismatch")
             with tempfile.TemporaryDirectory(dir=self.work) as tmp:
                 t = Path(tmp) / "index"
                 db = sqlite3.connect(t)

@@ -1,0 +1,219 @@
+{
+  "arguments": {
+    "command": "parity",
+    "config": null,
+    "device": "cpu",
+    "steps": 2,
+    "model": null,
+    "head": "pod_B_42"
+  },
+  "seed": 42,
+  "device": "cpu",
+  "result": {
+    "normalization": {
+      "valid": 300,
+      "teacher_shape": [
+        38,
+        8,
+        7
+      ]
+    },
+    "data": {
+      "v1": {
+        "X": [
+          480,
+          51
+        ],
+        "U": [
+          480,
+          8,
+          16
+        ],
+        "Y": [
+          480,
+          8,
+          23
+        ]
+      },
+      "v2": {
+        "X": [
+          4992,
+          51
+        ],
+        "U": [
+          4992,
+          160,
+          7
+        ],
+        "Y": [
+          4992,
+          160,
+          23
+        ]
+      },
+      "confirmation": {
+        "X": [
+          288,
+          51
+        ],
+        "U": [
+          288,
+          160,
+          7
+        ],
+        "Y": [
+          288,
+          160,
+          23
+        ]
+      },
+      "datasets/rlds/": 96,
+      "feature_cache/": 4814,
+      "experiments/s6/episodes/": 2164,
+      "experiments/s6c/episodes/": 14815,
+      "diagnostics/stage46c/confirm/pred/": 51,
+      "checkpoints/": 6881,
+      "geometry": 448799,
+      "provisional_samples": [
+        "nominal",
+        "ood"
+      ],
+      "stage6_panels": [
+        "confirm",
+        "nominal",
+        "pilot"
+      ]
+    },
+    "action": {
+      "shape": [
+        96,
+        8,
+        7
+      ],
+      "mean_abs": 0.00041194460936821997,
+      "max_abs": 0.0022899210453033447
+    },
+    "pod": {
+      "oracle_rmse": 0.02360918935285944,
+      "projector_error": 0.0,
+      "singular": [
+        1.0000001192092896,
+        1.0,
+        1.0,
+        0.9999999403953552
+      ]
+    },
+    "stage6": {
+      "task_rows": 1120,
+      "episodes": {
+        "pilot": 1444,
+        "confirm": 720
+      }
+    },
+    "arx": {
+      "method": "arx",
+      "max_abs": 0.0,
+      "shape": [
+        480,
+        8,
+        23
+      ]
+    },
+    "linear": {
+      "method": "linear",
+      "max_abs": 0.0,
+      "shape": [
+        480,
+        8,
+        23
+      ]
+    },
+    "kernel": {
+      "max_abs": 2.9735915063611174e-08
+    },
+    "qr": {
+      "condition": 1.000000047881368,
+      "min_singular": 0.9999999821519955,
+      "gram_error": 5.629052202138496e-08,
+      "shape": [
+        38,
+        8,
+        7
+      ],
+      "mean_abs": 0.0004419501929078251,
+      "max_abs": 0.0023409128189086914
+    },
+    "adaptive": {
+      "condition": 1.0000000956190016,
+      "min_singular": 0.9999998961335715,
+      "gram_error": 2.0366011144190566e-07,
+      "shape": [
+        38,
+        8,
+        7
+      ],
+      "mean_abs": 0.0004804130003321916,
+      "max_abs": 0.00283050537109375
+    },
+    "warp": {
+      "condition": 1.009152995357797,
+      "min_singular": 0.9906405768715105,
+      "shape": [
+        38,
+        8,
+        7
+      ],
+      "mean_abs": 0.00047995138447731733,
+      "max_abs": 0.0024672746658325195
+    },
+    "integrated": {
+      "condition": 1.0020413051892845,
+      "min_singular": 0.999999952143857,
+      "shape": [
+        38,
+        8,
+        7
+      ],
+      "mean_abs": 0.0004937784397043288,
+      "max_abs": 0.0024886131286621094
+    },
+    "physics": {
+      "mech+mlp": {
+        "tcp_mm": 2.126053597715383,
+        "kin_mrad": 0.8731639580215572,
+        "max_abs": 2.161495764596566e-07,
+        "paths_per_seed": 288
+      },
+      "mech+causal": {
+        "tcp_mm": 2.1669803527193356,
+        "kin_mrad": 0.55200022718606,
+        "max_abs": 2.85143892275741e-07,
+        "paths_per_seed": 288
+      },
+      "osc+causal": {
+        "tcp_mm": 2.4830722409048103,
+        "kin_mrad": 0.3637833148962428,
+        "max_abs": 5.95330984509701e-08,
+        "paths_per_seed": 288
+      },
+      "mech+velocity": {
+        "tcp_mm": 2.337398952433968,
+        "kin_mrad": 3.1123153620715233e-06,
+        "max_abs": 2.7480808761914943e-07,
+        "paths_per_seed": 288
+      },
+      "mech+accel": {
+        "tcp_mm": 2.734344431429996,
+        "kin_mrad": 3.151156120930037e-06,
+        "max_abs": 2.7484879128181205e-07,
+        "paths_per_seed": 288
+      },
+      "mech+force": {
+        "tcp_mm": 3.0377038911746608,
+        "kin_mrad": 0.01264066087006661,
+        "max_abs": 5.9546285458011994e-08,
+        "paths_per_seed": 288
+      }
+    }
+  }
+}
