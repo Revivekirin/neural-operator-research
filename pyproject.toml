@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neural-operator-research"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["numpy==1.26.4", "PyYAML>=6.0.2,<7"]
+[project.optional-dependencies]
+training = ["torch==2.11.0"]
+[project.scripts]
+nor = "nor.cli:main"
+
+[tool.setuptools]
+packages = ["nor","nor.common","nor.operators","nor.operators.execution_dynamics","nor.operators.mechanical_causal_operator","nor.operators.physics_causal_operator","nor.action_operator","nor.forward_dynamics","nor.physics_operator","nor.loaders","nor.evaluation","nor.experiments"]
+package-dir = {nor="src","nor.loaders"="datasets/loaders","nor.evaluation"="evaluation","nor.experiments"="experiments"}

@@ -1,0 +1,518 @@
+{
+  "tracked_reference": 422,
+  "python": 169,
+  "verified_mapping": 422,
+  "models": 639,
+  "missing": [
+    "datasets/execution_operator/task0/audit.json",
+    "datasets/execution_operator/task1/audit.json",
+    "datasets/execution_operator/task2/audit.json",
+    "datasets/execution_operator/task4/audit.json",
+    "datasets/execution_operator_v2/s00/done.json",
+    "datasets/execution_operator_v2/s01/done.json",
+    "datasets/execution_operator_v2/s02/done.json",
+    "datasets/execution_operator_v2/s03/done.json",
+    "datasets/execution_operator_v2/s04/done.json",
+    "datasets/execution_operator_v2/s05/done.json",
+    "datasets/execution_operator_v2/s06/done.json",
+    "datasets/execution_operator_v2/s07/done.json",
+    "datasets/execution_operator_v2/s08/done.json",
+    "datasets/execution_operator_v2/s09/done.json",
+    "datasets/execution_operator_v2/s10/done.json",
+    "datasets/execution_operator_v2/s11/done.json",
+    "datasets/execution_operator_v2/s12/done.json",
+    "datasets/execution_operator_v2/s13/done.json",
+    "datasets/execution_operator_v2/s14/done.json",
+    "datasets/execution_operator_v2/s15/done.json",
+    "datasets/execution_operator_v2/s16/done.json",
+    "datasets/execution_operator_v2/s17/done.json",
+    "datasets/execution_operator_v2/s18/done.json",
+    "datasets/execution_operator_v2/s19/done.json",
+    "datasets/execution_operator_v2/s20/done.json",
+    "datasets/execution_operator_v2/s21/done.json",
+    "datasets/execution_operator_v2/s22/done.json",
+    "datasets/execution_operator_v2/s23/done.json",
+    "datasets/execution_operator_v2/s24/done.json",
+    "datasets/execution_operator_v2/s25/done.json",
+    "datasets/execution_operator_v2/s26/done.json",
+    "datasets/execution_operator_v2/s27/done.json",
+    "datasets/execution_operator_v2/s28/done.json",
+    "datasets/execution_operator_v2/s29/done.json",
+    "datasets/execution_operator_v2/s30/done.json",
+    "datasets/execution_operator_v2/s31/done.json",
+    "datasets/execution_operator_v2/s32/done.json",
+    "datasets/execution_operator_v2/s33/done.json",
+    "datasets/execution_operator_v2/s34/done.json",
+    "datasets/execution_operator_v2/s35/done.json",
+    "datasets/execution_operator_v2/s36/done.json",
+    "datasets/execution_operator_v2/s37/done.json",
+    "datasets/execution_operator_v2/s38/done.json",
+    "datasets/execution_operator_v2/s39/done.json",
+    "datasets/execution_operator_v2/s40/done.json",
+    "datasets/execution_operator_v2/s41/done.json",
+    "datasets/execution_operator_v2/s42/done.json",
+    "datasets/execution_operator_v2/s43/done.json",
+    "datasets/execution_operator_v2/s44/done.json",
+    "datasets/execution_operator_v2/s45/done.json",
+    "datasets/execution_operator_v2/s46/done.json",
+    "datasets/execution_operator_v2/s47/done.json",
+    "datasets/execution_operator_v2/s48/done.json",
+    "datasets/execution_operator_v2/s49/done.json",
+    "datasets/execution_operator_v2/s50/done.json",
+    "datasets/execution_operator_v2/s51/done.json",
+    "datasets/execution_operator_v2/s52/done.json",
+    "datasets/execution_operator_v2/s53/done.json",
+    "datasets/execution_operator_v2/s54/done.json",
+    "datasets/execution_operator_v2/s55/done.json",
+    "datasets/execution_operator_v2/s56/done.json",
+    "datasets/execution_operator_v2/s57/done.json",
+    "datasets/execution_operator_v2/s58/done.json",
+    "datasets/execution_operator_v2/s59/done.json",
+    "datasets/execution_operator_v2/s60/done.json",
+    "datasets/execution_operator_v2/s61/done.json",
+    "manifests/s1b_v1/handoff.sha256",
+    "manifests/stage2b/inputs.sha256",
+    "manifests/stage2b/outputs.sha256",
+    "manifests/stage6_evaluation.sha256",
+    "manifests/stage6c_evaluation.sha256"
+  ],
+  "assumption_lines": {
+    "cuda": {
+      "original/adapters/s3_direct.py": [
+        17,
+        19,
+        20,
+        34,
+        49
+      ],
+      "original/models/adaptive_operator.py": [
+        97
+      ],
+      "original/models/conditioned_operator.py": [
+        75
+      ],
+      "original/models/integrated_operator.py": [
+        104
+      ],
+      "original/models/s2.py": [
+        68,
+        93
+      ],
+      "original/models/token_preserving_operator.py": [
+        29
+      ],
+      "original/run": [
+        12
+      ],
+      "original/scripts/b_common.py": [
+        51,
+        73,
+        86
+      ],
+      "original/scripts/b_dense.py": [
+        48,
+        57,
+        111,
+        201
+      ],
+      "original/scripts/b_train.py": [
+        20,
+        27,
+        52
+      ],
+      "original/scripts/expert_extract.py": [
+        61,
+        70,
+        171
+      ],
+      "original/scripts/expert_manifest.py": [
+        160
+      ],
+      "original/scripts/extract.py": [
+        15,
+        64,
+        109,
+        112,
+        126,
+        152
+      ],
+      "original/scripts/index_cache.py": [
+        110
+      ],
+      "original/scripts/inspect_expert.py": [
+        3
+      ],
+      "original/scripts/s2_check.py": [
+        80
+      ],
+      "original/scripts/s2_report.py": [
+        125,
+        174
+      ],
+      "original/scripts/s2_train.py": [
+        17,
+        28,
+        75,
+        83,
+        85,
+        86,
+        90,
+        93,
+        101
+      ],
+      "original/scripts/s3_compression.py": [
+        29,
+        31,
+        32,
+        47
+      ],
+      "original/scripts/s3_report.py": [
+        79
+      ],
+      "original/scripts/s41_coordinates.py": [
+        11,
+        30,
+        43,
+        58,
+        61
+      ],
+      "original/scripts/s41_train.py": [
+        57,
+        63,
+        64,
+        74,
+        80
+      ],
+      "original/scripts/s41_verify.py": [
+        35,
+        36
+      ],
+      "original/scripts/s42_train.py": [
+        61,
+        67,
+        68,
+        78
+      ],
+      "original/scripts/s42_verify.py": [
+        26
+      ],
+      "original/scripts/s43_predict.py": [
+        17,
+        42,
+        53
+      ],
+      "original/scripts/s43_roll.py": [
+        27,
+        29
+      ],
+      "original/scripts/s43_train.py": [
+        71,
+        76,
+        77,
+        87
+      ],
+      "original/scripts/s4_train.py": [
+        46,
+        70,
+        77,
+        89,
+        112,
+        114,
+        123
+      ],
+      "original/scripts/s4_verify.py": [
+        12,
+        22
+      ],
+      "original/scripts/s6_replay.py": [
+        21,
+        34
+      ],
+      "original/scripts/s6c_eval.py": [
+        185
+      ],
+      "original/scripts/s6c_offline.py": [
+        12,
+        19
+      ],
+      "original/scripts/smoke.py": [
+        17,
+        52,
+        76
+      ],
+      "original/tests/b_loader.py": [
+        24
+      ],
+      "original/tests/b_parity.py": [
+        49
+      ],
+      "original/tests/b_storage.py": [
+        95
+      ],
+      "original/tests/expert_cache.py": [
+        45
+      ],
+      "original/tests/head_replay.py": [
+        17,
+        29,
+        30,
+        41
+      ]
+    },
+    "server": {
+      "original/scripts/s6_report.py": [
+        48
+      ],
+      "original/scripts/s6c_report.py": [
+        52
+      ]
+    },
+    "siblings": {
+      "original/run": [
+        7,
+        9,
+        17
+      ],
+      "original/scripts/catalog.py": [
+        7,
+        8,
+        9
+      ],
+      "original/scripts/index_cache.py": [
+        89,
+        90,
+        91
+      ],
+      "original/scripts/s3_verify.py": [
+        8
+      ],
+      "original/scripts/s6_assets.py": [
+        7
+      ],
+      "original/scripts/s6_check.py": [
+        8
+      ],
+      "original/scripts/verify_weights.py": [
+        4
+      ]
+    },
+    "linux": {
+      "original/run": [
+        11
+      ],
+      "original/scripts/b_dense.py": [
+        6,
+        159
+      ],
+      "original/scripts/b_progress.py": [
+        79
+      ],
+      "original/scripts/expert_extract.py": [
+        4,
+        197
+      ],
+      "original/scripts/s3_eval.py": [
+        1,
+        165
+      ],
+      "original/scripts/s41_train.py": [
+        3,
+        115,
+        126,
+        136
+      ],
+      "original/scripts/s42_train.py": [
+        4,
+        120,
+        131,
+        141
+      ],
+      "original/scripts/s43_guard.py": [
+        8,
+        10
+      ],
+      "original/scripts/s43_roll.py": [
+        3,
+        182
+      ],
+      "original/scripts/s43_train.py": [
+        5,
+        127,
+        138
+      ],
+      "original/scripts/s6_check.py": [
+        95,
+        97
+      ],
+      "original/scripts/s6_eval.py": [
+        1,
+        200
+      ],
+      "original/scripts/s6_finish.sh": [
+        6
+      ],
+      "original/scripts/s6_monitor.sh": [
+        6,
+        10
+      ],
+      "original/scripts/s6_preserve.sh": [
+        6,
+        7
+      ],
+      "original/scripts/s6_progress.py": [
+        5,
+        11
+      ],
+      "original/scripts/s6_recover.py": [
+        4,
+        13,
+        119
+      ],
+      "original/scripts/s6_restart.sh": [
+        6,
+        32
+      ],
+      "original/scripts/s6_resume.sh": [
+        6
+      ],
+      "original/scripts/s6c_additional.sh": [
+        5,
+        7,
+        10
+      ],
+      "original/scripts/s6c_eval.py": [
+        1,
+        207
+      ],
+      "original/scripts/s6c_finish.sh": [
+        6
+      ],
+      "original/scripts/s6c_launch.sh": [
+        8,
+        11
+      ],
+      "original/scripts/s6c_monitor.sh": [
+        6
+      ],
+      "original/scripts/s6c_preserve.sh": [
+        5,
+        6
+      ],
+      "original/scripts/s6c_verify.py": [
+        3,
+        41
+      ]
+    },
+    "serialization": {
+      "original/datasets/cache.py": [
+        12
+      ],
+      "original/datasets/expert.py": [
+        13
+      ],
+      "original/datasets/stage1b.py": [
+        20
+      ],
+      "original/models/adaptive_operator.py": [
+        98
+      ],
+      "original/models/conditioned_operator.py": [
+        76
+      ],
+      "original/models/integrated_operator.py": [
+        105
+      ],
+      "original/models/s2.py": [
+        94
+      ],
+      "original/scripts/b_common.py": [
+        32
+      ],
+      "original/scripts/expert_probe.py": [
+        15
+      ],
+      "original/scripts/expert_replay.py": [
+        25
+      ],
+      "original/scripts/extract.py": [
+        41
+      ],
+      "original/scripts/index_cache.py": [
+        29
+      ],
+      "original/scripts/s2_check.py": [
+        113,
+        158,
+        167
+      ],
+      "original/scripts/s2_tests.py": [
+        6
+      ],
+      "original/scripts/s3_compression.py": [
+        25
+      ],
+      "original/scripts/s41_audit.py": [
+        16
+      ],
+      "original/scripts/s41_train.py": [
+        118
+      ],
+      "original/scripts/s42_common.py": [
+        22
+      ],
+      "original/scripts/s42_train.py": [
+        123
+      ],
+      "original/scripts/s43_metrics.py": [
+        20
+      ],
+      "original/scripts/s43_predict.py": [
+        37,
+        40
+      ],
+      "original/scripts/s43_train.py": [
+        130
+      ],
+      "original/scripts/s45_check.py": [
+        30
+      ],
+      "original/scripts/s45_fit.py": [
+        87
+      ],
+      "original/scripts/s46b_check.py": [
+        30
+      ],
+      "original/scripts/s46b_neural.py": [
+        69
+      ],
+      "original/scripts/s46c_fit.py": [
+        105
+      ],
+      "original/scripts/s46c_predict.py": [
+        36
+      ],
+      "original/scripts/s4_audit.py": [
+        117
+      ],
+      "original/scripts/s4_verify.py": [
+        12
+      ],
+      "original/scripts/s6_extension.py": [
+        25
+      ],
+      "original/scripts/s6_identity.py": [
+        8
+      ],
+      "original/scripts/s6_registry.py": [
+        24
+      ],
+      "original/tests/expert_cache.py": [
+        34
+      ],
+      "original/tests/head_replay.py": [
+        8,
+        28
+      ]
+    }
+  }
+}

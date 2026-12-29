@@ -1,0 +1,6 @@
+backup: ~/Research/NeuralOperatorResearch/stage7b_portable
+workspace: ~/Research/NeuralOperatorResearch/runtime
+device: cpu
+seed: 42
+# Optional selective extraction in the guest directory layout
+# restored: ~/Research/NeuralOperatorResearch/restored-7b

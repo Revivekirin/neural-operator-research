@@ -1,0 +1,2 @@
+-r macos-analysis.txt
+torch==2.11.0

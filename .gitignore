@@ -31,3 +31,11 @@
 **/datasets/execution_operator*/
 **/raw/
 **/rollouts/
+/configs/local.yaml
+/build/
+/dist/
+*.egg-info/
+*.sqlite*
+/workspace/
+*.part
+*.safetensors.*
