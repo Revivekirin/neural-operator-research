@@ -1,0 +1,13 @@
+{
+ "rlinf":"6bdb3a99864dc93bb5076e5167118ca78e97d066",
+ "oft":"c9f0f3d31f438d98f6137936ea78a47f0b2ab087",
+ "parent":"a4ea91b3897648f3c1395e5221edb40b8f53d1a4",
+ "comparison":"473954241c8148bc9a1bf9ed547a74523e4a7d41",
+ "key":"libero_130_no_noops_trajall","images":1,"proprio":false,"extra_lora":false,
+ "action_shape":[8,7],"valid_ids_inclusive":[31744,31999],"prompt":128,
+ "data_seed":341,"init_seed":42,"order_seed":880,"episode_seed":73,
+ "train_chunks":2000,"val_chunks":400,"epochs":16,"batch":64,"lr":0.001,"weight_decay":0.001,
+ "rollouts":"deterministic","stochastic_check":{"temperature":1.6,"top_p":1.0,"top_k":-1},
+ "primary":["sft","grpo","act_direct","act_adaptive","kd_direct","kd_adaptive","ce_direct","ce_adaptive"],
+ "extension":["latent_adaptive"],"warmup":10
+}

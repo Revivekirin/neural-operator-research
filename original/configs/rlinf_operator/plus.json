@@ -1,0 +1,86 @@
+[
+  {
+    "split": "ood",
+    "suite": "libero_spatial",
+    "task": 526,
+    "state": 42,
+    "hash": "bfc79b8f6dd96665273afd33777eb3a9bf8d75e952e841e34679a582a11a9510",
+    "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_478",
+    "instruction": "pick up the black bowl on the stove and place it on the plate view 0 0 100 0 0 initstate 478",
+    "category": "Robot Initial States",
+    "bddl": "dd11837141a30d874ebbbfaae20e91ecc67ec85ab3872ceb4cff3abfcbef7cb0",
+    "horizon": 220
+  },
+  {
+    "split": "ood",
+    "suite": "libero_spatial",
+    "task": 1903,
+    "state": 0,
+    "hash": "e3f27efd869a04d16bbf01a5e95c2b56af36c3406596f9aa3101d8a52cef00f5",
+    "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_level3_sample4",
+    "instruction": "pick up the black bowl next to the plate and place it on the plate level3 sample4",
+    "category": "Objects Layout",
+    "bddl": "da4a0bcaa68c027ffbf5176e2b53eb4e0192eb89a35e931a81a00910f074eeb1",
+    "horizon": 220
+  },
+  {
+    "split": "ood",
+    "suite": "libero_spatial",
+    "task": 787,
+    "state": 27,
+    "hash": "36966af29d69349d848a32aa0591e7740293629fed04712075b4169eadda314c",
+    "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_156_0_0_initstate_0",
+    "instruction": "pick up the black bowl on the ramekin and place it on the plate view 0 0 156 0 0 initstate 0",
+    "category": "Camera Viewpoints",
+    "bddl": "10239815a9d18ad53e09365d453a362ee54d29ca276e04eef411cf1db8d72940",
+    "horizon": 220
+  },
+  {
+    "split": "ood",
+    "suite": "libero_spatial",
+    "task": 1578,
+    "state": 35,
+    "hash": "f70104a9c4cc3671c4d82c9d580aaae2523f99eccd4d2c5a16862d554e5c2dc9",
+    "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_46",
+    "instruction": "pick up the black bowl on the ramekin and place it on the plate view 0 0 100 0 0 initstate 0 noise 46",
+    "category": "Sensor Noise",
+    "bddl": "10239815a9d18ad53e09365d453a362ee54d29ca276e04eef411cf1db8d72940",
+    "horizon": 220
+  },
+  {
+    "split": "ood",
+    "suite": "libero_spatial",
+    "task": 1008,
+    "state": 2,
+    "hash": "a5d4b6d871eb48c276a3fc8499e1429ec1c59df278466aa82de44a93260087a0",
+    "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_27_view_0_0_100_0_0_initstate_0",
+    "instruction": "before our guests arrive please pick up the black bowl between the plate and ramekin and place it on the plate",
+    "category": "Language Instructions",
+    "bddl": "d9c2395ceff03fae462385ab0387b782ab35e85eb036fd696d55abaab56b757b",
+    "horizon": 220
+  },
+  {
+    "split": "ood",
+    "suite": "libero_spatial",
+    "task": 50,
+    "state": 49,
+    "hash": "d76e44f29bd43b5fd70783aaff1471066fd8ab774311c1b298916b60a728df1b",
+    "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_table_7",
+    "instruction": "pick up the black bowl from table center and place it on the plate table 7",
+    "category": "Background Textures",
+    "bddl": "0b4ae42ea9115dd353d42a604eb10644579ced391e54996d7c7f61f3001b0921",
+    "horizon": 220
+  },
+  {
+    "split": "ood",
+    "suite": "libero_spatial",
+    "task": 2197,
+    "state": 18,
+    "hash": "c36f01f74b686f82c83b3ea55dcb018a741cfefe09b6d120ae227c9c21faf2ff",
+    "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_light_50",
+    "instruction": "pick up the black bowl from table center and place it on the plate light 50",
+    "category": "Light Conditions",
+    "bddl": "ddc263792e68cdb0d4d9172e1c0364ba9a03ffaf181c6f2d04badebf2aba8ae1",
+    "horizon": 220
+  }
+]
